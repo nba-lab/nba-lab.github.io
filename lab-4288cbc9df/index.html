@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>NBA LAB · Analizador de valor (privado)</title>
+<style>
+  :root{--bg:#0d1117;--card:#161b22;--line:#2a313c;--txt:#e6edf3;--mut:#8b949e;--ok:#2ea043;--okbg:#12361f;--warn:#d29922;--warnbg:#3a2d0c;--bad:#f85149;--badbg:#3b1414;--acc:#f78c1e}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0}
+  header h1 span{color:var(--acc)}
+  .tag{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:20px;padding:2px 10px}
+  main{padding:18px 22px;max-width:1500px;margin:auto}
+  section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:18px}
+  h2{font-size:15px;margin:0 0 12px}
+  h2 small{color:var(--mut);font-weight:400}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut)}
+  input,select,textarea{background:#0d1117;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit}
+  input:focus,select:focus,textarea:focus{outline:1px solid var(--acc);border-color:var(--acc)}
+  textarea{width:100%;min-height:90px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+  button{background:var(--acc);color:#111;border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer}
+  button.sec{background:transparent;color:var(--txt);border:1px solid var(--line);font-weight:500}
+  button.mini{padding:3px 8px;font-size:12px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:nowrap}
+  th{color:var(--mut);font-weight:500;font-size:12px;cursor:pointer;user-select:none}
+  td.av{white-space:normal;min-width:180px;color:var(--warn);font-size:12px}
+  .wrap{overflow-x:auto}
+  .v-VALOR{background:var(--okbg);color:#7ee787;font-weight:700}
+  .v-VALORq{background:var(--warnbg);color:#e3b341;font-weight:700}
+  .v-Justo{color:var(--mut)}
+  .v-Sin{background:var(--badbg);color:#ffa198}
+  .pill{display:inline-block;border-radius:5px;padding:2px 7px}
+  .hr{font-variant-numeric:tabular-nums}
+  .hi{color:#7ee787}.lo{color:#ffa198}
+  .bars{display:inline-flex;gap:2px;align-items:flex-end;height:22px}
+  .bars i{display:block;width:5px;border-radius:1px}
+  .muted{color:var(--mut)}
+  .help{color:var(--mut);font-size:12.5px;margin:8px 0 0}
+  .err{color:var(--bad);margin-top:8px;white-space:pre-wrap}
+  code{background:#0d1117;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+  .ev-in{width:72px}
+  .dv2{background:var(--okbg);color:#7ee787;font-weight:700}.dv1{background:#0f2a18;color:#7ee787}.dv0{color:var(--mut)}.dvm1{background:#2e1616;color:#ffa198}.dvm2{background:var(--badbg);color:#ffa198;font-weight:700}
+  .toast{position:fixed;bottom:18px;right:18px;background:var(--ok);color:#fff;padding:10px 14px;border-radius:8px;display:none}
+</style>
+</head>
+<body>
+<div style="text-align:center;margin:8px 0"><a href="https://github.com/nba-lab/nba-lab.github.io/actions/workflows/cuotas.yml" target="_blank" style="display:inline-block;padding:8px 14px;border-radius:8px;background:#1f6feb;color:#fff;text-decoration:none;font:600 14px system-ui">🔄 Descargar cuotas ahora (GitHub)</a></div>
+<header>
+  <h1>NBA <span>LAB</span> · Analizador de valor</h1>
+  <span class="tag">Privado · solo en tu PC</span>
+  <span class="tag" id="estadoDatos">Cargando datos…</span>
+  <span class="tag" id="estadoCuotas">Cuotas: sin descargar</span>
+</header>
+<main>
+
+<section id="secTop">
+  <h2>🔥 Picks con más valor <small id="topInfo">— ejecuta <code>descargar_cuotas.bat</code> para cargar las cuotas de Bet365 y Winamax</small></h2>
+  <div class="row" style="margin-bottom:10px">
+    <label>Modo<select id="tModo"><option value="eq">Equilibrio: EV+ y que pase mucho</option><option value="ev">Solo EV (el de antes)</option></select></label>
+    <label>Casa<select id="tCasa"><option value="">Todas</option></select></label>
+    <label>Mercado<select id="tMer"><option value="">Todos</option></select></label>
+    <label>Partido<select id="tPar"><option value="">Todos</option></select></label>
+    <label>Lado<select id="tLado"><option value="">Más y menos</option><option value="over">Solo "Más de"</option><option value="under">Solo "Menos de"</option></select></label>
+    <label>Cuota mín.<input autocomplete="off" id="tCmin" type="number" step="0.05" value="1.20" style="width:70px"></label>
+    <label>Cuota máx.<input autocomplete="off" id="tCmax" type="number" step="0.1" value="5.00" style="width:70px"></label>
+    <label>EV mín. %<input id="tEv" type="number" step="1" value="5" style="width:60px"></label>
+    <label>Prob. mín. %<input id="tProb" type="number" step="1" value="45" style="width:60px"></label>
+    <label>Partidos mín.<input id="tMinG" type="number" value="10" style="width:60px"></label>
+    <label>Líneas<select id="tUna"><option value="1">La mejor por jugador y mercado</option><option value="0">Todas</option></select></label>
+    <label>Defensa rival<select id="tDef"><option value="">Todas</option><option value="fav">Solo favorable (top 10)</option><option value="nodif">Ocultar difícil</option></select></label>
+    <label>Avisos<select id="tAv"><option value="1">Ocultar picks con avisos</option><option value="0">Mostrar todos</option></select></label>
+    <button class="sec" id="tCopiar">Copiar top 5 para Telegram</button>
+  </div>
+  <details open style="margin:4px 0 12px">
+    <summary class="muted" style="cursor:pointer">📋 Guía rápida: qué poner según las cuotas que busques</summary>
+    <div class="wrap" style="margin-top:8px"><table id="tGuia" style="max-width:900px">
+      <tr><th>Busco</th><th>Cuota mín.</th><th>Cuota máx.</th><th>EV mín. %</th><th>Prob. mín. %</th><th>Para qué</th><th></th></tr>
+      <tr><td><b>Cuotas bajas</b></td><td>1.20</td><td>1.60</td><td>2</td><td>55</td><td class="muted">Picks muy seguros y combinadas. Con un 2 % de valor ya vale, porque se aciertan mucho.</td><td><button class="mini" data-pre="1.20,1.60,2,55">Aplicar</button></td></tr>
+      <tr><td><b>Cuotas medias</b></td><td>1.60</td><td>2.50</td><td>5</td><td>40</td><td class="muted">Los picks normales del canal. Buen equilibrio entre acierto y valor.</td><td><button class="mini" data-pre="1.60,2.50,5,40">Aplicar</button></td></tr>
+      <tr><td><b>Cuotas altas</b></td><td>2.50</td><td>5.00</td><td>8</td><td>20</td><td class="muted">Se fallan la mayoría: pide más valor (8 %) y stake pequeño.</td><td><button class="mini" data-pre="2.50,5.00,8,20">Aplicar</button></td></tr>
+      <tr><td><b>Todo</b> (de serie)</td><td>1.20</td><td>5.00</td><td>5</td><td>35</td><td class="muted">Vista general de lo mejor del día.</td><td><button class="mini sec" data-pre="1.20,5.00,5,35">Aplicar</button></td></tr>
+    </table></div>
+  </details>
+  <div class="wrap"><table id="tTop"></table></div>
+  <p class="help">El ranking ordena por EV = probabilidad × cuota − 1. La probabilidad sale de los datos de la web: aciertos, media reciente, minutos y rival. La columna <b>Defensa rival</b> es el puesto del rival (1º = el que más permite de ese mercado a la posición del jugador, 30º = el que menos) con la diferencia frente a la media de la liga; verde = favorable para tu lado. Se mezcla un 35 % con la probabilidad sin margen de la casa. En las escaleras de Bet365 (solo "Más de X") la probabilidad de la casa se estima quitando un 7 % de margen (marcada con *).</p>
+</section>
+
+<section>
+  <h2>1 · Analizar un pick <small>— copia la cuota de Bet365, Winamax o Betfair</small></h2>
+  <div class="row">
+    <label>Jugador<input id="fJug" list="listaJug" placeholder="Ej. Luka Doncic" style="width:220px" autocomplete="off"></label>
+    <datalist id="listaJug"></datalist>
+    <label>Mercado<select id="fMer"></select></label>
+    <label>Línea<input id="fLin" type="number" step="0.5" style="width:80px" placeholder="29.5"></label>
+    <label>Lado<select id="fLado"><option value="over">Más de</option><option value="under">Menos de</option></select></label>
+    <label>Cuota<input id="fCuo" type="number" step="0.01" style="width:80px" placeholder="1.85"></label>
+    <label>Cuota contraria <span class="muted">(opcional)</span><input id="fCuo2" type="number" step="0.01" style="width:90px" placeholder="1.95"></label>
+    <label>Casa<select id="fCasa"><option>Bet365</option><option>Winamax</option><option>Betfair</option><option>Codere</option><option>Bwin</option><option>Sportium</option><option>Otra</option></select></label>
+    <label>Rival<input id="fRiv" style="width:70px" placeholder="auto"></label>
+    <label>Campo<select id="fLoc"><option value="">auto</option><option value="1">Local</option><option value="0">Visitante</option></select></label>
+    <button id="bAnal">Analizar</button>
+  </div>
+  <p class="help">El rival y si juega en casa se rellenan solos con el calendario de la web. Si pones también la cuota contraria (la del otro lado), se le quita el margen a la casa y se usa como referencia de mercado.</p>
+  <div class="err" id="errUno"></div>
+</section>
+
+<section>
+  <h2>2 · Lista rápida <small>— varios picks de golpe, uno por línea</small></h2>
+  <textarea id="fLista" placeholder="Jugador ; mercado ; línea ; over/under ; cuota ; casa
+Luka Doncic ; puntos ; 29.5 ; over ; 1.85 ; Bet365
+Karl-Anthony Towns ; rebotes ; 11.5 ; over ; 1.90 ; Winamax
+Jalen Brunson ; pra ; 38.5 ; under ; 1.83 ; Betfair"></textarea>
+  <div class="row" style="margin-top:8px"><button id="bLista">Analizar lista</button></div>
+  <p class="help">Mercados: <code>puntos</code> <code>rebotes</code> <code>asistencias</code> <code>triples</code> <code>pra</code> <code>pr</code> <code>pa</code> <code>ra</code> <code>robos</code> <code>tapones</code> <code>sb</code> <code>perdidas</code>. Puedes separar con <code>;</code> o con tabulador (pegando desde Excel).</p>
+  <div class="err" id="errLista"></div>
+</section>
+
+<section>
+  <h2>Mis picks analizados <small id="nPicks"></small></h2>
+  <div class="row" style="margin-bottom:10px">
+    <label>Mostrar<select id="fFiltro"><option value="">Todos</option><option value="valor">Solo con valor</option></select></label>
+    <button class="sec" id="bCsv">Exportar CSV</button>
+    <button class="sec" id="bBorrar">Borrar todos</button>
+  </div>
+  <div class="wrap"><table id="tPicks"></table></div>
+</section>
+
+
+
+<p class="help">Cómo se calcula: probabilidad de los datos = 55 % modelo (distribución con los últimos 40 partidos, los recientes pesan más, corregido por minutos) + 45 % frecuencia de aciertos suavizada, con un pequeño ajuste por el rival. Si hay referencia de mercado se mezcla con ella. EV = probabilidad × cuota − 1. Stake = ¼ de Kelly, en unidades sobre 100, máximo 3u. Ninguna cifra garantiza nada: úsalo como filtro, revisa lesiones y rotaciones antes de publicar. Juego responsable +18.</p>
+</main>
+<div class="toast" id="toast">Copiado</div>
+
+<!-- Datos de la web (misma carpeta del PC, no se descargan de internet) -->
+<script src="../data/index.js"></script>
+<script src="../data/schedule.js"></script>
+<script src="cuotas_casas.js" onerror="void 0"></script>
+<script src="../lib/dvp.js" onerror="void 0"></script>
+<script src="modelo.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
