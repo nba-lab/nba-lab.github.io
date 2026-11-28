@@ -1,0 +1,46 @@
+name: cuotas
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      ahora:
+        description: "Descargar ya (sin esperar al turno)"
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: cuotas
+  cancel-in-progress: false
+jobs:
+  cuotas:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Madrid
+      ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+      NBALAB_WEB: ${{ github.workspace }}
+      NBALAB_AQUI: ${{ github.workspace }}/lab-4288cbc9df/nube
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descargar cuotas
+        run: |
+          if [ -z "$ODDSPAPI_KEY" ]; then echo "Falta el secreto ODDSPAPI_KEY"; exit 1; fi
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.ahora }}" = "true" ]; then
+            python3 lab-4288cbc9df/nube/descargar_cuotas.py
+          else
+            python3 lab-4288cbc9df/nube/descargar_cuotas.py --auto
+          fi
+          for f in lab-4288cbc9df/nube/cuotas_casas.js lab-4288cbc9df/nube/cuotas_auto.js; do
+            if [ -f "$f" ] && [ "$f" -nt lab-4288cbc9df/cuotas_casas.js ]; then cp "$f" lab-4288cbc9df/cuotas_casas.js; fi
+          done
+      - name: Subir
+        run: |
+          git config user.name "nba-lab"
+          git config user.email "nba-lab@users.noreply.github.com"
+          git add -A data/cuotas.js lab-4288cbc9df lab-4288cbc9df/nube
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Cuotas (nube) $(date '+%Y-%m-%d %H:%M')"
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && break; sleep 5; done
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/pages/builds || true
