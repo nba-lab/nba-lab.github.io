@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "nba-lab"
           git config user.email "nba-lab@users.noreply.github.com"
-          python tools/actualizar_datos.py
+          python lab-4288cbc9df/nube/actualizar_datos.py
       - name: Publicar web
         run: |
           curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/pages/builds || true
