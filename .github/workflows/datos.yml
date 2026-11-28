@@ -1,0 +1,30 @@
+name: datos
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: nbalab
+  cancel-in-progress: false
+jobs:
+  datos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      TZ: Europe/Madrid
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar
+        run: pip install nba_api pandas requests
+      - name: Actualizar jugadores y corregir picks
+        run: |
+          git config user.name "nba-lab"
+          git config user.email "nba-lab@users.noreply.github.com"
+          python tools/actualizar_datos.py
+      - name: Publicar web
+        run: |
+          curl -s -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" https://api.github.com/repos/${{ github.repository }}/pages/builds || true
