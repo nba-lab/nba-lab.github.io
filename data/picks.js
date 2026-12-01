@@ -171,9 +171,9 @@ window.__NBA_PICKS__={"updated":"2026-12-01T12:12","inicial":-1.1,"inicialMes":"
   {"id":"2026-12-01-06","f":"2026-12-01","partido":"MIN @ POR","p":"Donovan Clingan","pid":1642270,"t":"POR","m":"reb","l":13.5,"lado":"u","c":1.54,"casa":"Winamax","s":0.5,"est":"pend","r":null},
   {"id":"2026-12-01-07","f":"2026-12-01","partido":"UTA @ GSW","p":"Jusuf Nurkić","pid":203994,"t":"UTA","m":"reb","l":8.5,"lado":"o","c":1.7,"casa":"Winamax","s":0.5,"est":"pend","r":null},
   {"id":"2026-12-01-08","f":"2026-12-01","partido":"NYK @ CHI","p":"Matas Buzelis","pid":1641824,"t":"CHI","m":"reb","l":4.5,"lado":"o","c":1.6,"casa":"Bet365","s":0.5,"est":"pend","r":null},
-  {"id":"2026-12-01-09","f":"2026-12-01","partido":"ATL @ MIA","p":"Dyson Daniels","pid":1630700,"t":"ATL","m":"stl","l":1.5,"lado":"o","c":1.43,"casa":"Bet365","s":0.5,"est":"pend","r":null},
   {"id":"2026-12-01-10","f":"2026-12-01","partido":"MEM @ PHI","p":"VJ Edgecombe","pid":1642845,"t":"PHI","m":"fg3m","l":1.5,"lado":"u","c":1.8,"casa":"Winamax","s":0.5,"est":"pend","r":null},
   {"id":"2026-12-01-11","f":"2026-12-01","partido":"MEM @ PHI","p":"VJ Edgecombe","pid":1642845,"t":"PHI","m":"ast","l":4.5,"lado":"o","c":2.15,"casa":"Bet365","s":0.5,"est":"pend","r":null},
   {"id":"2026-12-01-12","f":"2026-12-01","partido":"NYK @ CHI","p":"Tre Jones","pid":1630200,"t":"CHI","m":"pts","l":9.5,"lado":"o","c":1.89,"casa":"Bet365","s":0.5,"est":"pend","r":null},
-  {"id":"2026-12-01-13","f":"2026-12-01","partido":"NYK @ CHI","p":"Jalen Smith","pid":1630188,"t":"CHI","m":"pts","l":9.5,"lado":"o","c":1.43,"casa":"Bet365","s":0.5,"est":"pend","r":null}
+  {"id":"2026-12-01-13","f":"2026-12-01","partido":"NYK @ CHI","p":"Jalen Smith","pid":1630188,"t":"CHI","m":"pts","l":9.5,"lado":"o","c":1.43,"casa":"Bet365","s":0.5,"est":"pend","r":null},
+  {"id":"2026-12-01-14","f":"2026-12-01","partido":"ATL @ MIA","p":"Davion Mitchell","pid":1630558,"t":"MIA","m":"pts","l":14.5,"lado":"o","c":2.0,"casa":"Bet365","s":0.5,"est":"pend","r":null}
 ]};
