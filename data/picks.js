@@ -146,8 +146,8 @@ window.__NBA_PICKS__={"updated":"2026-12-01T12:12","inicial":-1.1,"inicialMes":"
   {"id":"2026-11-30-01","f":"2026-11-30","partido":"WAS @ CHA","p":"Grant Williams","pid":1629684,"t":"CHA","m":"fg3m","l":1.5,"lado":"o","c":2.6,"casa":"Bet365","s":0.5,"est":"loss","r":1},
   {"id":"2026-11-30-02","f":"2026-11-30","partido":"WAS @ CHA","p":"Naz Reid","pid":1629675,"t":"CHA","m":"fg3m","l":1.5,"lado":"o","c":1.44,"casa":"Bet365","s":0.75,"est":"win","r":2},
   {"id":"2026-11-30-03","f":"2026-11-30","partido":"WAS @ CHA","p":"Brandon Miller","pid":1641706,"t":"CHA","m":"fg3m","l":2.5,"lado":"o","c":1.55,"casa":"Bet365","s":0.75,"est":"loss","r":2},
-  {"id":"2026-11-30-04","f":"2026-11-30","partido":"DEN @ DET","p":"Aaron Gordon","pid":203932,"t":"DEN","m":"fg3m","l":1.5,"lado":"u","c":1.43,"casa":"Winamax","s":0.75,"est":"pend","r":null},
-  {"id":"2026-11-30-05","f":"2026-11-30","partido":"DEN @ DET","p":"Christian Braun","pid":1631128,"t":"DEN","m":"ast","l":2.5,"lado":"o","c":2.3,"casa":"Bet365","s":0.5,"est":"pend","r":null},
+  {"id":"2026-11-30-04","f":"2026-11-30","partido":"DEN @ DET","p":"Aaron Gordon","pid":203932,"t":"DEN","m":"fg3m","l":1.5,"lado":"u","c":1.43,"casa":"Winamax","s":0.75,"est":"void","r":null,"manual":true},
+  {"id":"2026-11-30-05","f":"2026-11-30","partido":"DEN @ DET","p":"Christian Braun","pid":1631128,"t":"DEN","m":"ast","l":2.5,"lado":"o","c":2.3,"casa":"Bet365","s":0.5,"est":"void","r":null,"manual":true},
   {"id":"2026-11-30-06","f":"2026-11-30","partido":"LAL @ HOU","p":"Alperen Sengun","pid":1630578,"t":"HOU","m":"fg3m","l":0.5,"lado":"o","c":1.83,"casa":"Bet365","s":1.0,"est":"win","r":1},
   {"id":"2026-11-30-07","f":"2026-11-30","partido":"LAL @ HOU","p":"Matisse Thybulle","pid":1629680,"t":"LAL","m":"stl","l":1.5,"lado":"o","c":1.83,"casa":"Bet365","s":0.75,"est":"win","r":2},
   {"id":"2026-11-30-08","f":"2026-11-30","partido":"LAL @ HOU","p":"Luka Dončić","pid":1629029,"t":"LAL","m":"ast","l":6.5,"lado":"o","c":1.71,"casa":"Bet365","s":0.75,"est":"win","r":9},
@@ -160,7 +160,7 @@ window.__NBA_PICKS__={"updated":"2026-12-01T12:12","inicial":-1.1,"inicialMes":"
   {"id":"2026-11-30-15","f":"2026-11-30","partido":"SAS @ MIL","p":"Kyle Kuzma","pid":1628398,"t":"MIL","m":"reb","l":5.5,"lado":"u","c":1.54,"casa":"Winamax","s":0.5,"est":"loss","r":9},
   {"id":"2026-11-30-16","f":"2026-11-30","partido":"SAS @ MIL","p":"Kel'el Ware","pid":1642276,"t":"MIL","m":"reb","l":9.5,"lado":"u","c":1.62,"casa":"Winamax","s":0.5,"est":"loss","r":11},
   {"id":"2026-11-30-17","f":"2026-11-30","partido":"BOS @ DAL","p":"P.J. Washington","pid":1629023,"t":"DAL","m":"reb","l":4.5,"lado":"o","c":1.58,"casa":"Bet365","s":0.5,"est":"win","r":7},
-  {"id":"2026-11-30-18","f":"2026-11-30","partido":"NOP @ SAC","p":"Yves Missi","pid":1642274,"t":"NOP","m":"reb","l":6.5,"lado":"o","c":1.66,"casa":"Bet365","s":0.5,"est":"pend","r":null},
+  {"id":"2026-11-30-18","f":"2026-11-30","partido":"NOP @ SAC","p":"Yves Missi","pid":1642274,"t":"NOP","m":"reb","l":6.5,"lado":"o","c":1.66,"casa":"Bet365","s":0.5,"est":"void","r":null,"manual":true},
   {"id":"2026-11-30-19","f":"2026-11-30","partido":"NOP @ SAC","p":"Keegan Murray","pid":1631099,"t":"SAC","m":"pts","l":9.5,"lado":"o","c":1.42,"casa":"Bet365","s":0.5,"est":"win","r":14},
   {"id":"2026-11-30-20","f":"2026-11-30","partido":"NOP @ SAC","p":"Zion Williamson","pid":1629627,"t":"NOP","m":"pts","l":19.5,"lado":"o","c":1.52,"casa":"Bet365","s":0.5,"est":"win","r":34}
 ]};
