@@ -179,7 +179,8 @@
   function textoTelegram(r) {
     var lado = r.lado === "over" ? "Más de" : "Menos de";
     var l = ["🏀 " + r.jugador + " — " + lado + " " + r.linea + " " + r.mercadoN.toLowerCase() + (r.cuota ? " @" + r.cuota.toFixed(2) : "") + (r.casa ? " (" + r.casa + ")" : "")];
-    if (r.rival) l.push("🆚 " + (r.local === 0 ? "@ " : "vs ") + r.rival);
+    if (r.partido) l.push("🆚 " + r.partido);
+    else if (r.rival) l.push("🆚 " + (r.local === 0 ? "@ " : "vs ") + r.rival);
     var s = "📊 L5 " + r.L5.h + "/" + r.L5.n + " · L10 " + r.L10.h + "/" + r.L10.n + " · L20 " + r.L20.h + "/" + r.L20.n;
     if (r.H2H && r.H2H.n) s += " · vs " + r.rival + " " + r.H2H.h + "/" + r.H2H.n;
     l.push(s);
@@ -330,9 +331,23 @@
       var to = $("toast"); to.textContent = "Guardado en Mis picks"; to.style.display = "block"; setTimeout(function () { to.style.display = "none"; to.textContent = "Copiado"; }, 1400);
     }
   });
+  // Texto corto para Telegram: pick, partido, L5, L10, cuota y stake
+  function textoCorto(r, n) {
+    var lado = r.lado === "over" ? "Más de" : "Menos de";
+    var l = [n + ". 🏀 " + r.jugador + " — " + lado + " " + r.linea + " " + r.mercadoN.toLowerCase()];
+    if (r.partido) l.push("🆚 " + r.partido);
+    l.push("📊 L5 " + r.L5.h + "/" + r.L5.n + " · L10 " + r.L10.h + "/" + r.L10.n);
+    l.push("💸 a " + r.cuota.toFixed(2) + (r.casa ? " (" + r.casa + ")" : "") + (r.stake ? " · Stake " + r.stake + "u" : ""));
+    return l.join("\n");
+  }
   $("tCopiar").addEventListener("click", function () {
     if (!visibles.length) return;
-    copiar("🔥 TOP PICKS NBA LAB\n\n" + visibles.slice(0, 5).map(textoTelegram).join("\n\n"));
+    var d = Math.max(1, Math.round(+$("tDesde").value || 1));
+    var h = Math.min(visibles.length, Math.max(d, Math.round(+$("tHasta").value || 5)));
+    var hoy = new Date(), fecha = ("0" + hoy.getDate()).slice(-2) + "/" + ("0" + (hoy.getMonth() + 1)).slice(-2);
+    var sel = visibles.slice(d - 1, h);
+    copiar("🔥 PICKS NBA LAB · " + fecha + "\n\n" + sel.map(function (r, i) { return textoCorto(r, d + i); }).join("\n\n") + "\n\n+18 · Juega con responsabilidad");
+    var to = $("toast"); to.textContent = "Copiados picks " + d + " a " + h; to.style.display = "block"; setTimeout(function () { to.style.display = "none"; to.textContent = "Copiado"; }, 1600);
   });
 
   // Valores por defecto de los filtros (evita que el navegador recuerde los de antes al recargar)
