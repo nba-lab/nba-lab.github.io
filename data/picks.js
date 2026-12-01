@@ -138,6 +138,7 @@ window.__NBA_PICKS__={"updated":"2026-12-01T12:12","inicial":-1.1,"inicialMes":"
   {"id":"2026-11-29-04","f":"2026-11-29","partido":"ORL @ DET","p":"Tristan da Silva","pid":1641783,"t":"ORL","m":"pts","l":9.5,"lado":"o","c":1.71,"casa":"Bet365","s":0.75,"est":"loss","r":9},
   {"id":"2026-11-29-05","f":"2026-11-29","partido":"ORL @ DET","p":"Desmond Bane","pid":1630217,"t":"ORL","m":"fg3m","l":2.5,"lado":"o","c":1.52,"casa":"Bet365","s":0.5,"est":"win","r":4},
   {"id":"2026-11-29-06","f":"2026-11-29","partido":"ATL @ NYK","p":"Dyson Daniels","pid":1630700,"t":"ATL","m":"reb","l":7.5,"lado":"o","c":1.98,"casa":"Winamax","s":0.5,"est":"win","r":9},
+  {"id":"2026-11-29-07","f":"2026-11-29","partido":"MIA @ CLE","p":"Davion Mitchell","pid":1630558,"t":"MIA","m":"pts","l":14.5,"lado":"o","c":1.9,"casa":"Winamax","s":0.5,"est":"loss","r":null,"manual":true},
   {"id":"2026-11-29-08","f":"2026-11-29","partido":"NOP @ POR","p":"Jordan Poole","pid":1629673,"t":"NOP","m":"pts","l":9.5,"lado":"o","c":1.83,"casa":"Bet365","s":0.5,"est":"win","r":23},
   {"id":"2026-11-29-09","f":"2026-11-29","partido":"NOP @ POR","p":"Derik Queen","pid":1642852,"t":"NOP","m":"pts","l":9.5,"lado":"o","c":2.15,"casa":"Bet365","s":0.5,"est":"win","r":22},
   {"id":"2026-11-29-10","f":"2026-11-29","partido":"NOP @ POR","p":"Derik Queen","pid":1642852,"t":"NOP","m":"reb","l":4.5,"lado":"o","c":1.5,"casa":"Bet365","s":0.5,"est":"win","r":12},
