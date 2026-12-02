@@ -355,7 +355,7 @@
     var sel = visibles.slice(d - 1, h), bloques = [];
     for (var i = 0; i < sel.length; i += 5) {
       bloques.push(sel.slice(i, i + 5).map(function (r) {
-        return r.jugador + " " + (r.lado === "over" ? "+" : "−") + r.linea + " " + (ABR[r.mercado] || r.mercadoN.toLowerCase()) + (r.stake ? " · " + r.stake + "u" : "");
+        return r.jugador + " " + (r.lado === "over" ? "+" : "−") + r.linea + " " + (ABR[r.mercado] || r.mercadoN.toLowerCase()) + " · " + r.L10.h + "/" + r.L10.n + (r.stake ? " · " + r.stake + "u" : "");
       }).join("\n"));
     }
     var hoy = new Date(), fecha = ("0" + hoy.getDate()).slice(-2) + "/" + ("0" + (hoy.getMonth() + 1)).slice(-2);
