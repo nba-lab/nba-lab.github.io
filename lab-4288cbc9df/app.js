@@ -360,7 +360,7 @@
     }
     var hoy = new Date(), fecha = ("0" + hoy.getDate()).slice(-2) + "/" + ("0" + (hoy.getMonth() + 1)).slice(-2);
     if (d === 1 && bloques.length) bloques[0] = "🔥 NBA Lab picks · " + fecha + "\n\n" + bloques[0];
-    copiar(bloques.map(function (b, k) { return bloques.length > 1 ? "— Tweet " + (k + 1) + " —\n" + b : b; }).join("\n\n"));
+    copiar(bloques.join("\n\n"));
     var to = $("toast"); to.textContent = bloques.length + " tweet" + (bloques.length > 1 ? "s" : "") + " copiados"; to.style.display = "block"; setTimeout(function () { to.style.display = "none"; to.textContent = "Copiado"; }, 1600);
   });
 
