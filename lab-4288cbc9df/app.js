@@ -346,6 +346,22 @@
     var to = $("toast"); to.textContent = "Copiados picks " + d + " a " + h; to.style.display = "block"; setTimeout(function () { to.style.display = "none"; to.textContent = "Copiado"; }, 1600);
   });
 
+  // Copiar para Twitter: bloques de 5 picks (uno por tweet), solo pick y stake
+  var ABR = { pts: "pts", reb: "reb", ast: "ast", fg3m: "triples", stl: "robos", blk: "tapones", tov: "pérdidas", pra: "pts+reb+ast", pr: "pts+reb", pa: "pts+ast", ra: "reb+ast", sb: "robos+tapones" };
+  $("tTwitter").addEventListener("click", function () {
+    if (!visibles.length) return;
+    var d = Math.max(1, Math.round(+$("tDesde").value || 1));
+    var h = Math.min(visibles.length, Math.max(d, Math.round(+$("tHasta").value || 5)));
+    var sel = visibles.slice(d - 1, h), bloques = [];
+    for (var i = 0; i < sel.length; i += 5) {
+      bloques.push(sel.slice(i, i + 5).map(function (r) {
+        return r.jugador + " " + (r.lado === "over" ? "+" : "−") + r.linea + " " + (ABR[r.mercado] || r.mercadoN.toLowerCase()) + (r.stake ? " · " + r.stake + "u" : "");
+      }).join("\n"));
+    }
+    copiar(bloques.map(function (b, k) { return bloques.length > 1 ? "— Tweet " + (k + 1) + " —\n" + b : b; }).join("\n\n"));
+    var to = $("toast"); to.textContent = bloques.length + " tweet" + (bloques.length > 1 ? "s" : "") + " copiados"; to.style.display = "block"; setTimeout(function () { to.style.display = "none"; to.textContent = "Copiado"; }, 1600);
+  });
+
   // Valores por defecto de los filtros (evita que el navegador recuerde los de antes al recargar)
   var DEF = { tCmin: "1.20", tCmax: "5.00", tEv: "5", tProb: "35", tMinG: "10" };
   Object.keys(DEF).forEach(function (id) { $(id).value = DEF[id]; });
