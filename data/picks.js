@@ -175,5 +175,5 @@ window.__NBA_PICKS__={"updated":"2026-12-02T11:40","inicial":-1.1,"inicialMes":"
   {"id":"2026-12-01-11","f":"2026-12-01","partido":"MEM @ PHI","p":"VJ Edgecombe","pid":1642845,"t":"PHI","m":"ast","l":4.5,"lado":"o","c":2.15,"casa":"Bet365","s":0.5,"est":"win","r":6},
   {"id":"2026-12-01-12","f":"2026-12-01","partido":"NYK @ CHI","p":"Tre Jones","pid":1630200,"t":"CHI","m":"pts","l":9.5,"lado":"o","c":1.89,"casa":"Bet365","s":0.5,"est":"win","r":16},
   {"id":"2026-12-01-13","f":"2026-12-01","partido":"NYK @ CHI","p":"Jalen Smith","pid":1630188,"t":"CHI","m":"pts","l":9.5,"lado":"o","c":1.43,"casa":"Bet365","s":0.5,"est":"win","r":26},
-  {"id":"2026-12-01-14","f":"2026-12-01","partido":"ATL @ MIA","p":"Davion Mitchell","pid":1630558,"t":"MIA","m":"pts","l":14.5,"lado":"o","c":2.0,"casa":"Bet365","s":0.5,"est":"win","r":16}
+  {"id":"2026-12-01-14","f":"2026-12-01","partido":"ATL @ MIA","p":"Davion Mitchell","pid":1630558,"t":"MIA","m":"pts","l":14.5,"lado":"o","c":2.1,"casa":"Bet365","s":0.5,"est":"win","r":16}
 ]};
