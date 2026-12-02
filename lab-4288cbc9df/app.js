@@ -261,7 +261,7 @@
             });
             if (r.error) return;
             if (!equipoOk) r.avisos.push("La casa lo pone en " + pa.a + " @ " + pa.h + " y la web en " + g.jp.t + " (¿traspaso?)");
-            r.id = g.jp.id; r.partido = pa.a ? pa.a + " @ " + pa.h : ""; r.partidoId = L[0]; r.principal = L[8];
+            r.id = g.jp.id; r.partido = pa.a ? pa.a + " @ " + pa.h : ""; r.inicio = pa.inicio || ""; r.partidoId = L[0]; r.principal = L[8];
             r.fechaPartido = pa.inicio ? pa.inicio.slice(0, 10) : "";
             r.escalera = !L[7] && s[0] === "over";
             filasTop.push(ponDefensa(r, g.jp));
@@ -352,16 +352,23 @@
     if (!visibles.length) return;
     var d = Math.max(1, Math.round(+$("tDesde").value || 1));
     var h = Math.min(visibles.length, Math.max(d, Math.round(+$("tHasta").value || 5)));
-    var sel = visibles.slice(d - 1, h), bloques = [];
-    for (var i = 0; i < sel.length; i += 5) {
-      bloques.push(sel.slice(i, i + 5).map(function (r) {
-        return r.jugador + " " + (r.lado === "over" ? "+" : "−") + r.linea + " " + (ABR[r.mercado] || r.mercadoN.toLowerCase()) + " · " + r.L10.h + "/" + r.L10.n + (r.stake ? " · " + r.stake + "u" : "");
-      }).join("\n"));
-    }
+    var sel = visibles.slice(d - 1, h), grupos = {}, orden = [];
+    sel.forEach(function (r) {
+      var k = r.partido || "Otros";
+      if (!grupos[k]) { grupos[k] = { ini: r.inicio || "", l: [] }; orden.push(k); }
+      grupos[k].l.push(r.jugador + " " + (r.lado === "over" ? "+" : "−") + r.linea + " " + (ABR[r.mercado] || r.mercadoN.toLowerCase()) + " · " + r.L10.h + "/" + r.L10.n + (r.stake ? " · " + r.stake + "u" : ""));
+    });
+    orden.sort(function (a, b) { return grupos[a].ini < grupos[b].ini ? -1 : grupos[a].ini > grupos[b].ini ? 1 : 0; });
     var hoy = new Date(), fecha = ("0" + hoy.getDate()).slice(-2) + "/" + ("0" + (hoy.getMonth() + 1)).slice(-2);
-    if (d === 1 && bloques.length) bloques[0] = "🔥 NBA Lab picks · " + fecha + "\n\n" + bloques[0];
-    copiar(bloques.join("\n\n"));
-    var to = $("toast"); to.textContent = bloques.length + " tweet" + (bloques.length > 1 ? "s" : "") + " copiados"; to.style.display = "block"; setTimeout(function () { to.style.display = "none"; to.textContent = "Copiado"; }, 1600);
+    var tweets = [], cur = d === 1 ? "🔥 NBA Lab picks · " + fecha : "";
+    orden.forEach(function (k) {
+      var b = "🏀 " + k + "\n" + grupos[k].l.join("\n");
+      if (cur && cur.length + 2 + b.length > 270) { tweets.push(cur); cur = b; }
+      else cur = cur ? cur + "\n\n" + b : b;
+    });
+    if (cur) tweets.push(cur);
+    copiar(tweets.join("\n\n———\n\n"));
+    var to = $("toast"); to.textContent = tweets.length + " tweet" + (tweets.length > 1 ? "s" : "") + " copiados"; to.style.display = "block"; setTimeout(function () { to.style.display = "none"; to.textContent = "Copiado"; }, 1600);
   });
 
   // Valores por defecto de los filtros (evita que el navegador recuerde los de antes al recargar)
