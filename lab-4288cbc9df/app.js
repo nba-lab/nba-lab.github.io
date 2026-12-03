@@ -306,16 +306,17 @@
       l = l.filter(function (r) { var k = r.id + "|" + r.mercado + "|" + r.lado; if (vistos[k]) return false; vistos[k] = 1; return true; });
     }
     visibles = l.slice(0, 150);
-    var h = "<tr><th>#</th><th>Jugador</th><th>Partido</th><th>Pick</th><th>Casa</th><th>Cuota</th><th>L5</th><th>L10</th><th>L20</th><th>Temp.</th><th>vs rival</th><th>Defensa rival</th><th>Últimos 10</th><th>Media L10</th><th>Prob.</th><th>Cuota justa</th><th>EV</th>" + (eq ? "<th>Nota</th>" : "") + "<th>Stake</th><th>Avisos</th><th></th></tr>";
+    var h = "<tr><th title='Marca los picks que quieres subir a la web'>✔</th><th>#</th><th>Jugador</th><th>Partido</th><th>Pick</th><th>Casa</th><th>Cuota</th><th>L5</th><th>L10</th><th>L20</th><th>Temp.</th><th>vs rival</th><th>Defensa rival</th><th>Últimos 10</th><th>Media L10</th><th>Prob.</th><th>Cuota justa</th><th>EV</th>" + (eq ? "<th>Nota</th>" : "") + "<th>Stake</th><th>Avisos</th><th></th></tr>";
     visibles.forEach(function (r, i) {
-      h += "<tr><td class='muted'>" + (i + 1) + "</td><td><b>" + r.jugador + "</b> <span class='muted'>" + r.equipo + "</span></td><td class='muted'>" + r.partido + "</td>" +
+      var mk = marcados && marcados[kSel(r)];
+      h += "<tr" + (mk ? " style='background:rgba(46,160,67,.12)'" : "") + "><td><input type='checkbox' data-tsel='" + i + "'" + (mk ? " checked" : "") + "></td><td class='muted'>" + (i + 1) + "</td><td><b>" + r.jugador + "</b> <span class='muted'>" + r.equipo + "</span></td><td class='muted'>" + r.partido + "</td>" +
         "<td>" + (r.lado === "over" ? "Más de " : "Menos de ") + r.linea + " " + r.mercadoN.toLowerCase() + (r.principal ? " <span class='muted'>(principal)</span>" : "") + "</td>" +
         "<td>" + r.casa + "</td><td><b>" + r.cuota.toFixed(2) + "</b></td>" +
         "<td>" + hr(r.L5) + "</td><td>" + hr(r.L10) + "</td><td>" + hr(r.L20) + "</td><td>" + hr(r.T) + "</td><td>" + hr(r.H2H) + "</td><td>" + dvpCelda(r) + "</td><td>" + barras(r) + "</td>" +
         "<td>" + (r.media10 != null ? r.media10.toFixed(1) : "—") + "</td><td><b>" + pct(r.pFinal) + "</b>" + (r.pMercado != null ? "<br><span class='muted'>casa " + pct(r.pMercado) + (r.escalera ? "*" : "") + "</span>" : "") + "</td>" +
         "<td>" + r.cuotaJusta.toFixed(2) + "</td><td><span class='pill " + (r.ev >= 0.1 ? "v-VALOR" : r.ev >= 0.05 ? "v-VALORq" : "v-Justo") + "'>" + (r.ev >= 0 ? "+" : "") + (r.ev * 100).toFixed(1) + "%</span></td>" +
         (eq ? "<td><span class='pill " + (r.nota >= 75 ? "v-VALOR" : r.nota >= 65 ? "v-VALORq" : "v-Justo") + "'>" + r.nota + "</span></td>" : "") +
-        "<td>" + (r.stake ? r.stake + "u" : "—") + "</td><td class='av'>" + r.avisos.join("<br>") + "</td>" +
+        "<td>" + (mk ? "<input type='number' step='0.25' min='0.25' data-tstk='" + i + "' value='" + mk.s + "' style='width:58px'>u" : (r.stake ? r.stake + "u" : "—")) + "</td><td class='av'>" + r.avisos.join("<br>") + "</td>" +
         "<td><button class='mini sec' data-ttg='" + i + "'>Telegram</button> <button class='mini sec' data-tadd='" + i + "'>Guardar</button></td></tr>";
     });
     $("tTop").innerHTML = visibles.length ? h : "<tr><td class='muted'>Ningún pick cumple los filtros. Baja el EV mínimo o amplía las cuotas.</td></tr>";
@@ -334,7 +335,7 @@
   // Texto corto para Telegram: pick, partido, L5, L10, cuota y stake
   function textoCorto(r, n) {
     var lado = r.lado === "over" ? "Más de" : "Menos de";
-    return n + ". " + r.jugador + " " + lado + " " + r.linea + " " + r.mercadoN.toLowerCase() + " · L10 " + r.L10.h + "/" + r.L10.n + (r.stake ? " · " + r.stake + "u" : "");
+    return n + ". " + r.jugador + " " + lado + " " + r.linea + " " + r.mercadoN.toLowerCase() + " · L10 " + r.L10.h + "/" + r.L10.n + (stakeDe(r) ? " · " + stakeDe(r) + "u" : "");
   }
   $("tCopiar").addEventListener("click", function () {
     if (!visibles.length) return;
@@ -356,7 +357,7 @@
     sel.forEach(function (r) {
       var k = r.partido || "Otros";
       if (!grupos[k]) { grupos[k] = { ini: r.inicio || "", l: [] }; orden.push(k); }
-      grupos[k].l.push(r.jugador + " " + (r.lado === "over" ? "+" : "−") + r.linea + " " + (ABR[r.mercado] || r.mercadoN.toLowerCase()) + " · " + r.L10.h + "/" + r.L10.n + (r.stake ? " · " + r.stake + "u" : ""));
+      grupos[k].l.push(r.jugador + " " + (r.lado === "over" ? "+" : "−") + r.linea + " " + (ABR[r.mercado] || r.mercadoN.toLowerCase()) + " · " + r.L10.h + "/" + r.L10.n + (stakeDe(r) ? " · " + stakeDe(r) + "u" : ""));
     });
     orden.sort(function (a, b) { return grupos[a].ini < grupos[b].ini ? -1 : grupos[a].ini > grupos[b].ini ? 1 : 0; });
     var hoy = new Date(), fecha = ("0" + hoy.getDate()).slice(-2) + "/" + ("0" + (hoy.getMonth() + 1)).slice(-2);
@@ -369,6 +370,75 @@
     if (cur) tweets.push(cur);
     copiar(tweets.join("\n\n———\n\n"));
     var to = $("toast"); to.textContent = tweets.length + " tweet" + (tweets.length > 1 ? "s" : "") + " copiados"; to.style.display = "block"; setTimeout(function () { to.style.display = "none"; to.textContent = "Copiado"; }, 1600);
+  });
+
+  // ===== Botones del PC: ejecutar cuotas, corregir picks y subir picks marcados =====
+  var marcados = {};
+  function kSel(r) { return r.id + "|" + r.mercado + "|" + r.lado + "|" + r.linea + "|" + r.casa; }
+  function stakeDe(r) { var m = marcados && marcados[kSel(r)]; return m ? m.s : r.stake; }
+  function contarSel() { var n = Object.keys(marcados).length; if ($("nSel")) $("nSel").textContent = n; }
+  $("tTop").addEventListener("change", function (ev) {
+    var t = ev.target;
+    if (t.dataset.tsel != null) {
+      var r = visibles[+t.dataset.tsel], k = kSel(r);
+      if (t.checked) marcados[k] = { r: JSON.parse(JSON.stringify(r)), s: r.stake || 0.5 }; else delete marcados[k];
+      contarSel(); pintarTop();
+    }
+    if (t.dataset.tstk != null) {
+      var m = marcados[kSel(visibles[+t.dataset.tstk])];
+      if (m) m.s = Math.max(0.25, Math.round((+t.value || m.s) * 100) / 100);
+    }
+  });
+  var LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname) && location.port === "8765";
+  function estado(txt) { if ($("bEstado")) $("bEstado").innerHTML = txt; }
+  function api(ruta, cuerpo) {
+    return fetch(ruta, { method: "POST", headers: { "X-NBALAB": "1", "Content-Type": "application/json" }, body: JSON.stringify(cuerpo || {}) })
+      .then(function (r) { return r.json(); });
+  }
+  function seguir(recargar) {
+    var log = $("bLog"); if (log) log.style.display = "block";
+    var t = setInterval(function () {
+      fetch("/api/estado").then(function (r) { return r.json(); }).then(function (e) {
+        if (log) { log.textContent = (e.log || []).join("\n"); log.scrollTop = log.scrollHeight; }
+        if (e.activo) { estado("⏳ " + e.nombre + "…"); return; }
+        clearInterval(t);
+        var ok = e.codigo === 0;
+        estado((ok ? "✅ " : "❌ ") + e.nombre + (ok ? " · terminado a las " + e.fin : " · ha fallado, mira el registro"));
+        if (ok && recargar) { estado("✅ " + e.nombre + " · recargando el bot…"); setTimeout(function () { location.reload(); }, 1500); }
+      }).catch(function () { clearInterval(t); estado("❌ Se ha cerrado el servidor del bot. Ábrelo otra vez con abrir_bot.bat"); });
+    }, 1500);
+  }
+  function fueraPC(accion) {
+    if (location.protocol === "file:") estado("⚠️ Para usar los botones abre el bot con <b>abrir_bot.bat</b> (no con doble clic en valor.html).");
+    else if (accion === "cuotas") window.open("https://github.com/nba-lab/nba-lab.github.io/actions/workflows/cuotas.yml", "_blank");
+    else estado("⚠️ Esto solo se puede hacer desde el bot del ordenador.");
+  }
+  function lanzarTarea(ruta, recargar) {
+    api(ruta).then(function (j) { if (j.error) { estado("⚠️ " + j.error); return; } seguir(recargar); })
+      .catch(function () { estado("❌ No encuentro el servidor del bot. Ábrelo con abrir_bot.bat"); });
+  }
+  function fechaPicks() { var d = new Date(); if (d.getHours() < 8) d.setDate(d.getDate() - 1); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  if ($("bCuotas")) $("bCuotas").addEventListener("click", function () {
+    if (!LOCAL) return fueraPC("cuotas");
+    estado("⏳ Descargando cuotas…"); lanzarTarea("/api/cuotas", true);
+  });
+  if ($("bCorregir")) $("bCorregir").addEventListener("click", function () {
+    if (!LOCAL) return fueraPC("corregir");
+    estado("⏳ Descargando stats y corrigiendo picks…"); lanzarTarea("/api/corregir", true);
+  });
+  if ($("bSubir")) $("bSubir").addEventListener("click", function () {
+    if (!LOCAL) return fueraPC("subir");
+    var lista = Object.keys(marcados).map(function (k) { var m = marcados[k], r = m.r;
+      return { f: fechaPicks(), partido: r.partido, p: r.jugador, pid: r.id, t: r.equipo, m: r.mercado, l: r.linea, lado: r.lado, c: r.cuota, casa: r.casa, s: m.s }; });
+    if (!lista.length) { estado("⚠️ Marca primero los picks con la casilla ✔ de la izquierda."); return; }
+    if (!confirm("¿Subir " + lista.length + " picks a la web (" + fechaPicks() + ")?")) return;
+    estado("⏳ Guardando picks…");
+    api("/api/picks", { picks: lista }).then(function (j) {
+      if (j.error) { estado("⚠️ " + j.error); return; }
+      marcados = {}; contarSel(); pintarTop();
+      if (!j.nuevos) { estado("ℹ️ Esos picks ya estaban en la web" + (j.repetidos ? " (" + j.repetidos + " repetidos)" : "") + "."); return; }
+      estado("⏳ Subiendo " + j.nuevos + " picks…" + (j.repetidos ? " (" + j.repetidos + " ya estaban)" : "")); seguir(false);
+    }).catch(function () { estado("❌ No encuentro el servidor del bot. Ábrelo con abrir_bot.bat"); });
   });
 
   // Valores por defecto de los filtros (evita que el navegador recuerde los de antes al recargar)
