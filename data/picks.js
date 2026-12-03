@@ -201,5 +201,16 @@ window.__NBA_PICKS__={"updated":"2026-12-03T09:32","inicial":-1.1,"inicialMes":"
   {"id":"2026-12-02-23","f":"2026-12-02","partido":"TOR @ SAS","p":"Collin Murray-Boyles","pid":1642867,"t":"TOR","m":"stl","l":0.5,"lado":"o","c":1.45,"casa":"Bet365","s":0.5,"est":"void","r":null},
   {"id":"2026-12-02-24","f":"2026-12-02","partido":"ORL @ DAL","p":"Desmond Bane","pid":1630217,"t":"ORL","m":"fg3m","l":2.5,"lado":"o","c":1.6,"casa":"Bet365","s":0.5,"est":"win","r":7},
   {"id":"2026-12-02-25","f":"2026-12-02","partido":"MIN @ LAC","p":"Jaden McDaniels","pid":1630183,"t":"MIN","m":"stl","l":1.5,"lado":"o","c":3.0,"casa":"Bet365","s":0.5,"est":"win","r":2},
-  {"id":"2026-12-02-26","f":"2026-12-02","partido":"MIN @ LAC","p":"Ayo Dosunmu","pid":1630245,"t":"MIN","m":"reb","l":4.5,"lado":"u","c":1.72,"casa":"Winamax","s":0.5,"est":"win","r":2}
+  {"id":"2026-12-02-26","f":"2026-12-02","partido":"MIN @ LAC","p":"Ayo Dosunmu","pid":1630245,"t":"MIN","m":"reb","l":4.5,"lado":"u","c":1.72,"casa":"Winamax","s":0.5,"est":"win","r":2},
+  {"id":"2026-12-03-01","f":"2026-12-03","partido":"UTA @ POR","p":"Sidy Cissoko","pid":1631321,"t":"POR","m":"reb","l":2.5,"lado":"o","c":1.45,"casa":"Bet365","s":0.75,"est":"pend","r":null},
+  {"id":"2026-12-03-02","f":"2026-12-03","partido":"CLE @ CHI","p":"Donovan Mitchell","pid":1628378,"t":"CLE","m":"fg3m","l":2.5,"lado":"u","c":1.82,"casa":"Winamax","s":0.75,"est":"pend","r":null},
+  {"id":"2026-12-03-03","f":"2026-12-03","partido":"WAS @ MIA","p":"Trae Young","pid":1629027,"t":"WAS","m":"ast","l":6.5,"lado":"o","c":1.5,"casa":"Bet365","s":0.75,"est":"pend","r":null},
+  {"id":"2026-12-03-04","f":"2026-12-03","partido":"CLE @ CHI","p":"Jalen Smith","pid":1630188,"t":"CHI","m":"ast","l":2.5,"lado":"o","c":2.6,"casa":"Bet365","s":0.5,"est":"pend","r":null},
+  {"id":"2026-12-03-05","f":"2026-12-03","partido":"UTA @ POR","p":"Jusuf Nurkić","pid":203994,"t":"UTA","m":"fg3m","l":0.5,"lado":"o","c":1.76,"casa":"Bet365","s":0.5,"est":"pend","r":null},
+  {"id":"2026-12-03-06","f":"2026-12-03","partido":"WAS @ MIA","p":"Bilal Coulibaly","pid":1641731,"t":"WAS","m":"reb","l":2.5,"lado":"o","c":1.42,"casa":"Bet365","s":0.5,"est":"pend","r":null},
+  {"id":"2026-12-03-07","f":"2026-12-03","partido":"CLE @ CHI","p":"Tre Jones","pid":1630200,"t":"CHI","m":"fg3m","l":0.5,"lado":"u","c":1.66,"casa":"Winamax","s":0.5,"est":"pend","r":null},
+  {"id":"2026-12-03-08","f":"2026-12-03","partido":"CLE @ CHI","p":"Donovan Mitchell","pid":1628378,"t":"CLE","m":"reb","l":4.5,"lado":"u","c":1.82,"casa":"Winamax","s":0.5,"est":"pend","r":null},
+  {"id":"2026-12-03-09","f":"2026-12-03","partido":"WAS @ MIA","p":"AJ Dybantsa","pid":1643407,"t":"WAS","m":"pts","l":14.5,"lado":"o","c":1.45,"casa":"Bet365","s":0.5,"est":"pend","r":null},
+  {"id":"2026-12-03-10","f":"2026-12-03","partido":"UTA @ POR","p":"Jrue Holiday","pid":201950,"t":"POR","m":"ast","l":4.5,"lado":"o","c":1.83,"casa":"Bet365","s":0.5,"est":"pend","r":null},
+  {"id":"2026-12-03-11","f":"2026-12-03","partido":"WAS @ MIA","p":"Anthony Davis","pid":203076,"t":"WAS","m":"pts","l":19.5,"lado":"o","c":1.52,"casa":"Bet365","s":0.5,"est":"pend","r":null}
 ]};
