@@ -1,4 +1,4 @@
-window.__NBA_PICKS__={"updated":"2026-12-03T09:30","inicial":-1.1,"inicialMes":"2026-11","picks":[
+window.__NBA_PICKS__={"updated":"2026-12-03T09:32","inicial":-1.1,"inicialMes":"2026-11","picks":[
   {"id":"2026-11-18-01","f":"2026-11-18","gid":"0022600259","partido":"HOU @ IND","p":"Ivica Zubac","pid":1627826,"t":"IND","m":"stl","l":0.5,"lado":"u","c":1.52,"casa":"Winamax","s":1,"est":"win","r":0},
   {"id":"2026-11-18-02","f":"2026-11-18","gid":"0022600260","partido":"MIL @ MIA","p":"Jaime Jaquez Jr.","pid":1631170,"t":"MIL","m":"fg3m","l":1.5,"lado":"o","c":2.0,"casa":"Winamax","s":1,"est":"loss","r":1},
   {"id":"2026-11-18-03","f":"2026-11-18","gid":"0022600264","partido":"DET @ NOP","p":"Daniss Jenkins","pid":1642450,"t":"DET","m":"blk","l":0.5,"lado":"u","c":1.45,"casa":"Winamax","s":1,"est":"win","r":0},
@@ -198,7 +198,7 @@ window.__NBA_PICKS__={"updated":"2026-12-03T09:30","inicial":-1.1,"inicialMes":"
   {"id":"2026-12-02-20","f":"2026-12-02","partido":"LAL @ NOP","p":"Derik Queen","pid":1642852,"t":"NOP","m":"pts","l":9.5,"lado":"o","c":1.71,"casa":"Bet365","s":0.5,"est":"win","r":12},
   {"id":"2026-12-02-21","f":"2026-12-02","partido":"LAL @ NOP","p":"Zion Williamson","pid":1629627,"t":"NOP","m":"pts","l":19.5,"lado":"o","c":1.58,"casa":"Bet365","s":0.5,"est":"loss","r":18},
   {"id":"2026-12-02-22","f":"2026-12-02","partido":"TOR @ SAS","p":"De'Aaron Fox","pid":1628368,"t":"SAS","m":"fg3m","l":1.5,"lado":"u","c":1.47,"casa":"Winamax","s":0.5,"est":"loss","r":2},
-  {"id":"2026-12-02-23","f":"2026-12-02","partido":"TOR @ SAS","p":"Collin Murray-Boyles","pid":1642867,"t":"TOR","m":"stl","l":0.5,"lado":"o","c":1.45,"casa":"Bet365","s":0.5,"est":"pend","r":null},
+  {"id":"2026-12-02-23","f":"2026-12-02","partido":"TOR @ SAS","p":"Collin Murray-Boyles","pid":1642867,"t":"TOR","m":"stl","l":0.5,"lado":"o","c":1.45,"casa":"Bet365","s":0.5,"est":"void","r":null},
   {"id":"2026-12-02-24","f":"2026-12-02","partido":"ORL @ DAL","p":"Desmond Bane","pid":1630217,"t":"ORL","m":"fg3m","l":2.5,"lado":"o","c":1.6,"casa":"Bet365","s":0.5,"est":"win","r":7},
   {"id":"2026-12-02-25","f":"2026-12-02","partido":"MIN @ LAC","p":"Jaden McDaniels","pid":1630183,"t":"MIN","m":"stl","l":1.5,"lado":"o","c":3.0,"casa":"Bet365","s":0.5,"est":"win","r":2},
   {"id":"2026-12-02-26","f":"2026-12-02","partido":"MIN @ LAC","p":"Ayo Dosunmu","pid":1630245,"t":"MIN","m":"reb","l":4.5,"lado":"u","c":1.72,"casa":"Winamax","s":0.5,"est":"win","r":2}

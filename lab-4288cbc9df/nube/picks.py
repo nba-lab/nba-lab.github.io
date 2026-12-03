@@ -114,7 +114,12 @@ def evaluar(q, f, cal, hoy):
     else:
         d = dt.date.fromisoformat(f)
         fechas = {(d + dt.timedelta(days=k)).isoformat() for k in (0,)}  # fecha del partido en EE. UU. = día del pick
-        g = next((x for x in games if x.get("d") in fechas and x.get("t") == q.get("t")), None)
+        g = next((x for x in games if x.get("d") in fechas), None)  # un jugador solo juega un partido por día
+        if not gid:  # buscar en el calendario el partido de su equipo ese día
+            for c in cal.values():
+                if c.get("d") in fechas and q.get("t") in ((c.get("h") or {}).get("t"), (c.get("a") or {}).get("t")):
+                    gid = c.get("id")
+                    break
     terminado = bool(gid and gid in cal and cal[gid].get("st") == 3)
     if g is None:
         # sin fila del jugador: si el partido ya acabó (o pasaron 3 días), no jugó → nulo
