@@ -212,5 +212,6 @@ window.__NBA_PICKS__={"updated":"2026-12-03T09:32","inicial":-1.1,"inicialMes":"
   {"id":"2026-12-03-08","f":"2026-12-03","partido":"CLE @ CHI","p":"Donovan Mitchell","pid":1628378,"t":"CLE","m":"reb","l":4.5,"lado":"u","c":1.82,"casa":"Winamax","s":0.5,"est":"pend","r":null},
   {"id":"2026-12-03-09","f":"2026-12-03","partido":"WAS @ MIA","p":"AJ Dybantsa","pid":1643407,"t":"WAS","m":"pts","l":14.5,"lado":"o","c":1.45,"casa":"Bet365","s":0.5,"est":"pend","r":null},
   {"id":"2026-12-03-10","f":"2026-12-03","partido":"UTA @ POR","p":"Jrue Holiday","pid":201950,"t":"POR","m":"ast","l":4.5,"lado":"o","c":1.83,"casa":"Bet365","s":0.5,"est":"pend","r":null},
-  {"id":"2026-12-03-11","f":"2026-12-03","partido":"WAS @ MIA","p":"Anthony Davis","pid":203076,"t":"WAS","m":"pts","l":19.5,"lado":"o","c":1.52,"casa":"Bet365","s":0.5,"est":"pend","r":null}
+  {"id":"2026-12-03-11","f":"2026-12-03","partido":"WAS @ MIA","p":"Anthony Davis","pid":203076,"t":"WAS","m":"pts","l":19.5,"lado":"o","c":1.52,"casa":"Bet365","s":0.5,"est":"pend","r":null},
+  {"id":"2026-12-03-12","f":"2026-12-03","partido":"UTA @ POR","p":"Brice Sensabaugh","pid":1641729,"t":"UTA","m":"reb","l":4.5,"lado":"u","c":1.62,"casa":"Winamax","s":0.5,"est":"pend","r":null}
 ]};
