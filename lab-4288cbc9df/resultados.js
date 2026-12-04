@@ -44,7 +44,7 @@
 
   function pintar() {
     var per = document.getElementById("resPer").value, hoy = new Date();
-    var desde = per === "30" ? new Date(hoy - 30 * 864e5).toISOString().slice(0, 10)
+    var desde = per === "bot" ? "2026-11-24" : per === "30" ? new Date(hoy - 30 * 864e5).toISOString().slice(0, 10)
       : per === "mes" ? hoy.toISOString().slice(0, 7) + "-01" : "";
     var l = D.picks.filter(function (p) { return (p.est === "win" || p.est === "loss" || p.est === "void") && p.f >= desde; });
     if (!l.length) { caja.innerHTML = "<p class='muted'>No hay picks corregidos en este periodo.</p>"; return; }
