@@ -90,6 +90,10 @@
   <p class="help">El ranking ordena por EV = probabilidad × cuota − 1. La probabilidad sale de los datos de la web: aciertos, media reciente, minutos y rival. La columna <b>Defensa rival</b> es el puesto del rival (1º = el que más permite de ese mercado a la posición del jugador, 30º = el que menos) con la diferencia frente a la media de la liga; verde = favorable para tu lado. Se mezcla un 35 % con la probabilidad sin margen de la casa. En las escaleras de Bet365 (solo "Más de X") la probabilidad de la casa se estima quitando un 7 % de margen (marcada con *).</p>
 </section>
 
+<section id="secRes">
+  <h2>📊 Mis resultados <small>— picks de la web ya corregidos</small> <select id="resPer"><option value="">Todo</option><option value="mes">Este mes</option><option value="30">Últimos 30 días</option></select></h2>
+  <div id="resCaja"></div>
+</section>
 <section>
   <h2>1 · Analizar un pick <small>— copia la cuota de Bet365, Winamax o Betfair</small></h2>
   <div class="row">
@@ -137,6 +141,6 @@ Jalen Brunson ; pra ; 38.5 ; under ; 1.83 ; Betfair"></textarea>
 <div class="toast" id="toast">Copiado</div>
 
 <!-- Datos de la web (misma carpeta del PC, no se descargan de internet) -->
-<script>(function(){var t=Date.now();["../data/index.js","../data/schedule.js","cuotas_casas.js","../lib/dvp.js","modelo.js","app.js"].forEach(function(f){document.write('<script src="'+f+'?t='+t+'" onerror="void 0"><\/script>')})})();</script>
+<script>(function(){var t=Date.now();["../data/index.js","../data/schedule.js","cuotas_casas.js","../lib/dvp.js","modelo.js","app.js","../data/picks.js","resultados.js"].forEach(function(f){document.write('<script src="'+f+'?t='+t+'" onerror="void 0"><\/script>')})})();</script>
 </body>
 </html>
