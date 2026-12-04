@@ -350,14 +350,20 @@
   // Copiar para Twitter: bloques de 5 picks (uno por tweet), solo pick y stake
   var ABR = { pts: "pts", reb: "reb", ast: "ast", fg3m: "triples", stl: "robos", blk: "tapones", tov: "pérdidas", pra: "pts+reb+ast", pr: "pts+reb", pa: "pts+ast", ra: "reb+ast", sb: "robos+tapones" };
   $("tTwitter").addEventListener("click", function () {
-    if (!visibles.length) return;
-    var d = Math.max(1, Math.round(+$("tDesde").value || 1));
-    var h = Math.min(visibles.length, Math.max(d, Math.round(+$("tHasta").value || 5)));
-    var sel = visibles.slice(d - 1, h), grupos = {}, orden = [];
+    // Si hay picks marcados con ✔ se copian esos; si no, el rango desde/hasta
+    var claves = Object.keys(marcados), conTicks = claves.length > 0, d, h, sel;
+    if (conTicks) { d = 1; sel = claves.map(function (k) { return marcados[k].r; }); }
+    else {
+      if (!visibles.length) return;
+      d = Math.max(1, Math.round(+$("tDesde").value || 1));
+      h = Math.min(visibles.length, Math.max(d, Math.round(+$("tHasta").value || 5)));
+      sel = visibles.slice(d - 1, h);
+    }
+    var grupos = {}, orden = [];
     sel.forEach(function (r) {
       var k = r.partido || "Otros";
       if (!grupos[k]) { grupos[k] = { ini: r.inicio || "", l: [] }; orden.push(k); }
-      grupos[k].l.push(r.jugador + " " + (r.lado === "over" ? "+" : "−") + r.linea + " " + (ABR[r.mercado] || r.mercadoN.toLowerCase()) + " · " + r.L10.h + "/" + r.L10.n + (stakeDe(r) ? " · " + stakeDe(r) + "u" : ""));
+      grupos[k].l.push(r.jugador + " " + (r.lado === "over" ? "+" : "−") + r.linea + " " + (ABR[r.mercado] || r.mercadoN.toLowerCase()) + (r.cuota ? " · @" + (+r.cuota).toFixed(2) : "") + (stakeDe(r) ? " · " + stakeDe(r) + "u" : ""));
     });
     orden.sort(function (a, b) { return grupos[a].ini < grupos[b].ini ? -1 : grupos[a].ini > grupos[b].ini ? 1 : 0; });
     var hoy = new Date(), fecha = ("0" + hoy.getDate()).slice(-2) + "/" + ("0" + (hoy.getMonth() + 1)).slice(-2);
@@ -369,7 +375,7 @@
     });
     if (cur) tweets.push(cur);
     copiar(tweets.join("\n\n———\n\n"));
-    var to = $("toast"); to.textContent = tweets.length + " tweet" + (tweets.length > 1 ? "s" : "") + " copiados"; to.style.display = "block"; setTimeout(function () { to.style.display = "none"; to.textContent = "Copiado"; }, 1600);
+    var to = $("toast"); to.textContent = tweets.length + " tweet" + (tweets.length > 1 ? "s" : "") + " copiados" + (conTicks ? " (" + sel.length + " marcados)" : ""); to.style.display = "block"; setTimeout(function () { to.style.display = "none"; to.textContent = "Copiado"; }, 1600);
   });
 
   // ===== Botones del PC: ejecutar cuotas, corregir picks y subir picks marcados =====
@@ -443,7 +449,6 @@
     estado("⏳ Guardando picks…");
     api("/api/picks", { picks: lista }).then(function (j) {
       if (j.error) { estado("⚠️ " + j.error); return; }
-      marcados = {}; contarSel(); pintarTop();
       if (!j.nuevos) { estado("ℹ️ Esos picks ya estaban en la web" + (j.repetidos ? " (" + j.repetidos + " repetidos)" : "") + "."); return; }
       estado("⏳ Subiendo " + j.nuevos + " picks…" + (j.repetidos ? " (" + j.repetidos + " ya estaban)" : "")); seguir(false);
     }).catch(function () { estado("❌ No encuentro el servidor del bot. Ábrelo con abrir_bot.bat"); });
