@@ -426,6 +426,14 @@
     if (!LOCAL) return fueraPC("corregir");
     estado("⏳ Descargando stats y corrigiendo picks…"); lanzarTarea("/api/corregir", true);
   });
+  if ($("bTodos")) $("bTodos").addEventListener("click", function () {
+    if (!visibles.length) return;
+    var todos = visibles.every(function (r) { return marcados[kSel(r)]; });
+    visibles.forEach(function (r) { var k = kSel(r);
+      if (todos) delete marcados[k]; else if (!marcados[k]) marcados[k] = { r: JSON.parse(JSON.stringify(r)), s: r.stake || 0.5 }; });
+    $("bTodos").textContent = todos ? "☑️ Marcar todos" : "✖️ Desmarcar todos";
+    contarSel(); pintarTop();
+  });
   if ($("bSubir")) $("bSubir").addEventListener("click", function () {
     if (!LOCAL) return fueraPC("subir");
     var lista = Object.keys(marcados).map(function (k) { var m = marcados[k], r = m.r;
