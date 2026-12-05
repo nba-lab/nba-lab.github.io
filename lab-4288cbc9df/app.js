@@ -289,7 +289,7 @@
     var f = {
       casa: $("tCasa").value, mer: $("tMer").value, par: $("tPar").value, lado: $("tLado").value,
       cmin: +$("tCmin").value || 1, cmax: +$("tCmax").value || 99, ev: (+$("tEv").value || 0) / 100,
-      prob: (+$("tProb").value || 0) / 100, ming: +$("tMinG").value || 0, una: $("tUna").value === "1", sinAv: $("tAv").value === "1", def: $("tDef").value
+      prob: (+$("tProb").value || 0) / 100, ming: +$("tMinG").value || 0, una: $("tUna").value === "1", stat: $("tUna").value === "2", sinAv: $("tAv").value === "1", def: $("tDef").value
     };
     var eq = $("tModo").value === "eq";
     var l = filasTop.filter(function (r) {
@@ -304,6 +304,15 @@
     if (f.una) { // la mejor línea por jugador + mercado + lado
       var vistos = {};
       l = l.filter(function (r) { var k = r.id + "|" + r.mercado + "|" + r.lado; if (vistos[k]) return false; vistos[k] = 1; return true; });
+    }
+    if (f.stat) { // una sola apuesta por jugador y estadística: si comparten stat (pts y pts+ast), solo la de más nota
+      var COMP = { pts: "p", reb: "r", ast: "a", pra: "pra", pr: "pr", pa: "pa", ra: "ra", stl: "s", blk: "b", sb: "sb", fg3m: "3", tov: "t" };
+      var usadas = {};
+      l = l.filter(function (r) {
+        var c = (COMP[r.mercado] || r.mercado).split(""), u = usadas[r.id] || (usadas[r.id] = {});
+        if (c.some(function (x) { return u[x]; })) return false;
+        c.forEach(function (x) { u[x] = 1; }); return true;
+      });
     }
     visibles = l.slice(0, 150);
     var h = "<tr><th title='Marca los picks que quieres subir a la web'>✔</th><th>#</th><th>Jugador</th><th>Partido</th><th>Pick</th><th>Casa</th><th>Cuota</th><th>L5</th><th>L10</th><th>L20</th><th>Temp.</th><th>vs rival</th><th>Defensa rival</th><th>Últimos 10</th><th>Media L10</th><th>Prob.</th><th>Cuota justa</th><th>EV</th>" + (eq ? "<th>Nota</th>" : "") + "<th>Stake</th><th>Avisos</th><th></th></tr>";
