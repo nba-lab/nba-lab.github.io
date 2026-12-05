@@ -240,5 +240,6 @@ window.__NBA_PICKS__={"updated":"2026-12-05T13:54","inicial":-1.1,"inicialMes":"
   {"id":"2026-12-05-11","f":"2026-12-05","partido":"MEM @ POR","p":"Zach Edey","pid":1641744,"t":"MEM","m":"pts","l":7.5,"lado":"o","c":2.0,"casa":"Winamax","s":0.5,"est":"pend","r":null},
   {"id":"2026-12-05-12","f":"2026-12-05","partido":"MEM @ POR","p":"Jrue Holiday","pid":201950,"t":"POR","m":"pra","l":19.5,"lado":"o","c":1.5,"casa":"Winamax","s":0.5,"est":"pend","r":null},
   {"id":"2026-12-05-13","f":"2026-12-05","partido":"BOS @ DET","p":"Payton Pritchard","pid":1630202,"t":"BOS","m":"pa","l":14.5,"lado":"o","c":1.6,"casa":"Winamax","s":0.5,"est":"pend","r":null},
-  {"id":"2026-12-05-14","f":"2026-12-05","partido":"MEM @ POR","p":"Cam Spencer","pid":1642285,"t":"MEM","m":"pra","l":19.5,"lado":"o","c":1.64,"casa":"Winamax","s":0.5,"est":"pend","r":null}
+  {"id":"2026-12-05-14","f":"2026-12-05","partido":"MEM @ POR","p":"Cam Spencer","pid":1642285,"t":"MEM","m":"pra","l":19.5,"lado":"o","c":1.64,"casa":"Winamax","s":0.5,"est":"pend","r":null},
+  {"id":"2026-12-05-15","f":"2026-12-05","partido":"MEM @ POR","p":"Jaylen Wells","pid":1642377,"t":"MEM","m":"ra","l":3.5,"lado":"o","c":1.6,"casa":"Winamax","s":0.75,"est":"pend","r":null,"n":67,"av":[]}
 ]};
