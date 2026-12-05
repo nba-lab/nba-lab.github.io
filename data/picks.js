@@ -1,4 +1,4 @@
-window.__NBA_PICKS__={"updated":"2026-12-04T11:08","inicial":-1.1,"inicialMes":"2026-11","picks":[
+window.__NBA_PICKS__={"updated":"2026-12-05T13:54","inicial":-1.1,"inicialMes":"2026-11","picks":[
   {"id":"2026-11-18-01","f":"2026-11-18","gid":"0022600259","partido":"HOU @ IND","p":"Ivica Zubac","pid":1627826,"t":"IND","m":"stl","l":0.5,"lado":"u","c":1.52,"casa":"Winamax","s":1,"est":"win","r":0},
   {"id":"2026-11-18-02","f":"2026-11-18","gid":"0022600260","partido":"MIL @ MIA","p":"Jaime Jaquez Jr.","pid":1631170,"t":"MIL","m":"fg3m","l":1.5,"lado":"o","c":2.0,"casa":"Winamax","s":1,"est":"loss","r":1},
   {"id":"2026-11-18-03","f":"2026-11-18","gid":"0022600264","partido":"DET @ NOP","p":"Daniss Jenkins","pid":1642450,"t":"DET","m":"blk","l":0.5,"lado":"u","c":1.45,"casa":"Winamax","s":1,"est":"win","r":0},
@@ -214,17 +214,17 @@ window.__NBA_PICKS__={"updated":"2026-12-04T11:08","inicial":-1.1,"inicialMes":"
   {"id":"2026-12-03-10","f":"2026-12-03","partido":"UTA @ POR","p":"Jrue Holiday","pid":201950,"t":"POR","m":"ast","l":4.5,"lado":"o","c":1.83,"casa":"Bet365","s":0.5,"est":"loss","r":3},
   {"id":"2026-12-03-11","f":"2026-12-03","partido":"WAS @ MIA","p":"Anthony Davis","pid":203076,"t":"WAS","m":"pts","l":19.5,"lado":"o","c":1.52,"casa":"Bet365","s":0.5,"est":"loss","r":19},
   {"id":"2026-12-03-12","f":"2026-12-03","partido":"UTA @ POR","p":"Brice Sensabaugh","pid":1641729,"t":"UTA","m":"reb","l":4.5,"lado":"u","c":1.62,"casa":"Winamax","s":0.5,"est":"win","r":0},
-  {"id":"2026-12-04-01","f":"2026-12-04","partido":"PHI @ ATL","p":"Onyeka Okongwu","pid":1630168,"t":"ATL","m":"ast","l":2.5,"lado":"u","c":1.89,"casa":"Winamax","s":0.75,"est":"pend","r":null},
-  {"id":"2026-12-04-02","f":"2026-12-04","partido":"PHI @ ATL","p":"Jalen Johnson","pid":1630552,"t":"ATL","m":"ast","l":7.5,"lado":"u","c":1.74,"casa":"Winamax","s":0.75,"est":"pend","r":null},
-  {"id":"2026-12-04-03","f":"2026-12-04","partido":"PHI @ ATL","p":"VJ Edgecombe","pid":1642845,"t":"PHI","m":"ast","l":4.5,"lado":"o","c":2.1,"casa":"Winamax","s":0.75,"est":"pend","r":null},
-  {"id":"2026-12-04-04","f":"2026-12-04","partido":"PHI @ ATL","p":"Nickeil Alexander-Walker","pid":1629638,"t":"ATL","m":"fg3m","l":3.5,"lado":"u","c":1.8,"casa":"Winamax","s":0.75,"est":"pend","r":null},
-  {"id":"2026-12-04-05","f":"2026-12-04","partido":"PHI @ ATL","p":"Kentavious Caldwell-Pope","pid":203484,"t":"PHI","m":"fg3m","l":0.5,"lado":"o","c":1.52,"casa":"Winamax","s":0.5,"est":"pend","r":null},
-  {"id":"2026-12-04-06","f":"2026-12-04","partido":"PHI @ ATL","p":"LeBron James","pid":2544,"t":"PHI","m":"ra","l":15.5,"lado":"u","c":1.83,"casa":"Winamax","s":0.5,"est":"pend","r":null},
-  {"id":"2026-12-04-07","f":"2026-12-04","partido":"PHI @ ATL","p":"Luguentz Dort","pid":1629652,"t":"ATL","m":"stl","l":0.5,"lado":"o","c":1.62,"casa":"Winamax","s":0.5,"est":"pend","r":null},
-  {"id":"2026-12-04-08","f":"2026-12-04","partido":"PHI @ ATL","p":"Dyson Daniels","pid":1630700,"t":"ATL","m":"ra","l":14.5,"lado":"u","c":2,"casa":"Winamax","s":0.5,"est":"pend","r":null},
-  {"id":"2026-12-04-09","f":"2026-12-04","partido":"PHI @ ATL","p":"Aaron Wiggins","pid":1630598,"t":"ATL","m":"pra","l":14.5,"lado":"o","c":1.66,"casa":"Winamax","s":0.5,"est":"pend","r":null},
-  {"id":"2026-12-04-10","f":"2026-12-04","partido":"SAS @ DAL","p":"Stephon Castle","pid":1642264,"t":"SAS","m":"ast","l":5.5,"lado":"o","c":1.83,"casa":"Winamax","s":0.75,"est":"pend","r":null},
-  {"id":"2026-12-04-11","f":"2026-12-04","partido":"SAS @ DAL","p":"Julian Champagnie","pid":1630577,"t":"SAS","m":"ra","l":5.5,"lado":"o","c":1.71,"casa":"Winamax","s":0.5,"est":"pend","r":null},
-  {"id":"2026-12-04-12","f":"2026-12-04","partido":"SAS @ DAL","p":"Stephon Castle","pid":1642264,"t":"SAS","m":"fg3m","l":1.5,"lado":"o","c":1.5,"casa":"Winamax","s":0.5,"est":"pend","r":null},
-  {"id":"2026-12-04-13","f":"2026-12-04","partido":"SAS @ DAL","p":"Dylan Harper","pid":1642844,"t":"SAS","m":"ast","l":4.5,"lado":"u","c":1.71,"casa":"Winamax","s":0.5,"est":"pend","r":null}
+  {"id":"2026-12-04-01","f":"2026-12-04","partido":"PHI @ ATL","p":"Onyeka Okongwu","pid":1630168,"t":"ATL","m":"ast","l":2.5,"lado":"u","c":1.89,"casa":"Winamax","s":0.75,"est":"win","r":2},
+  {"id":"2026-12-04-02","f":"2026-12-04","partido":"PHI @ ATL","p":"Jalen Johnson","pid":1630552,"t":"ATL","m":"ast","l":7.5,"lado":"u","c":1.74,"casa":"Winamax","s":0.75,"est":"win","r":6},
+  {"id":"2026-12-04-03","f":"2026-12-04","partido":"PHI @ ATL","p":"VJ Edgecombe","pid":1642845,"t":"PHI","m":"ast","l":4.5,"lado":"o","c":2.1,"casa":"Winamax","s":0.75,"est":"win","r":6},
+  {"id":"2026-12-04-04","f":"2026-12-04","partido":"PHI @ ATL","p":"Nickeil Alexander-Walker","pid":1629638,"t":"ATL","m":"fg3m","l":3.5,"lado":"u","c":1.8,"casa":"Winamax","s":0.75,"est":"win","r":3},
+  {"id":"2026-12-04-05","f":"2026-12-04","partido":"PHI @ ATL","p":"Kentavious Caldwell-Pope","pid":203484,"t":"PHI","m":"fg3m","l":0.5,"lado":"o","c":1.52,"casa":"Winamax","s":0.5,"est":"win","r":1},
+  {"id":"2026-12-04-06","f":"2026-12-04","partido":"PHI @ ATL","p":"LeBron James","pid":2544,"t":"PHI","m":"ra","l":15.5,"lado":"u","c":1.83,"casa":"Winamax","s":0.5,"est":"win","r":8},
+  {"id":"2026-12-04-07","f":"2026-12-04","partido":"PHI @ ATL","p":"Luguentz Dort","pid":1629652,"t":"ATL","m":"stl","l":0.5,"lado":"o","c":1.62,"casa":"Winamax","s":0.5,"est":"loss","r":0},
+  {"id":"2026-12-04-08","f":"2026-12-04","partido":"PHI @ ATL","p":"Dyson Daniels","pid":1630700,"t":"ATL","m":"ra","l":14.5,"lado":"u","c":2,"casa":"Winamax","s":0.5,"est":"win","r":13},
+  {"id":"2026-12-04-09","f":"2026-12-04","partido":"PHI @ ATL","p":"Aaron Wiggins","pid":1630598,"t":"ATL","m":"pra","l":14.5,"lado":"o","c":1.66,"casa":"Winamax","s":0.5,"est":"win","r":28},
+  {"id":"2026-12-04-10","f":"2026-12-04","partido":"SAS @ DAL","p":"Stephon Castle","pid":1642264,"t":"SAS","m":"ast","l":5.5,"lado":"o","c":1.83,"casa":"Winamax","s":0.75,"est":"loss","r":4},
+  {"id":"2026-12-04-11","f":"2026-12-04","partido":"SAS @ DAL","p":"Julian Champagnie","pid":1630577,"t":"SAS","m":"ra","l":5.5,"lado":"o","c":1.71,"casa":"Winamax","s":0.5,"est":"loss","r":4},
+  {"id":"2026-12-04-12","f":"2026-12-04","partido":"SAS @ DAL","p":"Stephon Castle","pid":1642264,"t":"SAS","m":"fg3m","l":1.5,"lado":"o","c":1.5,"casa":"Winamax","s":0.5,"est":"win","r":3},
+  {"id":"2026-12-04-13","f":"2026-12-04","partido":"SAS @ DAL","p":"Dylan Harper","pid":1642844,"t":"SAS","m":"ast","l":4.5,"lado":"u","c":1.71,"casa":"Winamax","s":0.5,"est":"win","r":4}
 ]};
