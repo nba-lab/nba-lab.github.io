@@ -319,8 +319,8 @@
     visibles.forEach(function (r, i) {
       var mk = marcados && marcados[kSel(r)];
       h += "<tr" + (mk ? " style='background:rgba(46,160,67,.12)'" : "") + "><td><input type='checkbox' data-tsel='" + i + "'" + (mk ? " checked" : "") + "></td><td class='muted'>" + (i + 1) + "</td><td><b>" + r.jugador + "</b> <span class='muted'>" + r.equipo + "</span></td><td class='muted'>" + r.partido + "</td>" +
-        "<td>" + (r.lado === "over" ? "Más de " : "Menos de ") + r.linea + " " + r.mercadoN.toLowerCase() + (r.principal ? " <span class='muted'>(principal)</span>" : "") + "</td>" +
-        "<td>" + r.casa + "</td><td><b>" + r.cuota.toFixed(2) + "</b></td>" +
+        "<td>" + (r.lado === "over" ? "Más de " : "Menos de ") + (mk ? "<input type='number' step='0.5' data-tlin='" + i + "' value='" + mk.r.linea + "' style='width:62px'>" : r.linea) + " " + r.mercadoN.toLowerCase() + (r.principal ? " <span class='muted'>(principal)</span>" : "") + "</td>" +
+        "<td>" + r.casa + "</td><td>" + (mk ? "<input type='number' step='0.01' min='1.01' data-tcuo='" + i + "' value='" + (+mk.r.cuota).toFixed(2) + "' style='width:66px'>" : "<b>" + r.cuota.toFixed(2) + "</b>") + "</td>" +
         "<td>" + hr(r.L5) + "</td><td>" + hr(r.L10) + "</td><td>" + hr(r.L20) + "</td><td>" + hr(r.T) + "</td><td>" + hr(r.H2H) + "</td><td>" + dvpCelda(r) + "</td><td>" + barras(r) + "</td>" +
         "<td>" + (r.media10 != null ? r.media10.toFixed(1) : "—") + "</td><td><b>" + pct(r.pFinal) + "</b>" + (r.pMercado != null ? "<br><span class='muted'>casa " + pct(r.pMercado) + (r.escalera ? "*" : "") + "</span>" : "") + "</td>" +
         "<td>" + r.cuotaJusta.toFixed(2) + "</td><td><span class='pill " + (r.ev >= 0.1 ? "v-VALOR" : r.ev >= 0.05 ? "v-VALORq" : "v-Justo") + "'>" + (r.ev >= 0 ? "+" : "") + (r.ev * 100).toFixed(1) + "%</span></td>" +
@@ -352,7 +352,7 @@
     var h = Math.min(visibles.length, Math.max(d, Math.round(+$("tHasta").value || 5)));
     var hoy = new Date(), fecha = ("0" + hoy.getDate()).slice(-2) + "/" + ("0" + (hoy.getMonth() + 1)).slice(-2);
     var sel = visibles.slice(d - 1, h);
-    copiar((d === 1 ? "🔥 NBA Lab picks · " + fecha + "\n\n" : "") + sel.map(function (r, i) { return textoCorto(r, d + i); }).join("\n") + "\n\n+18 · Juega con responsabilidad");
+    copiar((d === 1 ? "🔥 NBA Lab picks · " + fecha + "\n\n" : "") + sel.map(function (r, i) { return textoCorto(conCambios(r), d + i); }).join("\n") + "\n\n+18 · Juega con responsabilidad");
     var to = $("toast"); to.textContent = "Copiados picks " + d + " a " + h; to.style.display = "block"; setTimeout(function () { to.style.display = "none"; to.textContent = "Copiado"; }, 1600);
   });
 
@@ -366,7 +366,7 @@
       if (!visibles.length) return;
       d = Math.max(1, Math.round(+$("tDesde").value || 1));
       h = Math.min(visibles.length, Math.max(d, Math.round(+$("tHasta").value || 5)));
-      sel = visibles.slice(d - 1, h);
+      sel = visibles.slice(d - 1, h).map(conCambios);
     }
     var grupos = {}, orden = [];
     sel.forEach(function (r) {
@@ -389,15 +389,24 @@
 
   // ===== Botones del PC: ejecutar cuotas, corregir picks y subir picks marcados =====
   var marcados = {};
-  function kSel(r) { return r.id + "|" + r.mercado + "|" + r.lado + "|" + r.linea + "|" + r.casa; }
+  function kSel(r) { if (r.__k) return r.__k; return r.id + "|" + r.mercado + "|" + r.lado + "|" + r.linea + "|" + r.casa; }
+  function conCambios(r) { var m = marcados && marcados[kSel(r)]; return m ? m.r : r; }
   function stakeDe(r) { var m = marcados && marcados[kSel(r)]; return m ? m.s : r.stake; }
   function contarSel() { var n = Object.keys(marcados).length; if ($("nSel")) $("nSel").textContent = n; }
   $("tTop").addEventListener("change", function (ev) {
     var t = ev.target;
     if (t.dataset.tsel != null) {
       var r = visibles[+t.dataset.tsel], k = kSel(r);
-      if (t.checked) marcados[k] = { r: JSON.parse(JSON.stringify(r)), s: r.stake || 0.5 }; else delete marcados[k];
+      if (t.checked) marcados[k] = { r: Object.assign(JSON.parse(JSON.stringify(r)), { __k: k }), s: r.stake || 0.5 }; else delete marcados[k];
       contarSel(); pintarTop();
+    }
+    if (t.dataset.tlin != null) { // línea cambiada a mano (solo para copiar y subir)
+      var ml = marcados[kSel(visibles[+t.dataset.tlin])];
+      if (ml && t.value !== "" && !isNaN(+t.value)) ml.r.linea = +t.value;
+    }
+    if (t.dataset.tcuo != null) { // cuota cambiada a mano
+      var mc = marcados[kSel(visibles[+t.dataset.tcuo])];
+      if (mc && +t.value > 1) mc.r.cuota = Math.round(+t.value * 100) / 100;
     }
     if (t.dataset.tstk != null) {
       var m = marcados[kSel(visibles[+t.dataset.tstk])];
@@ -445,7 +454,7 @@
     if (!visibles.length) return;
     var todos = visibles.every(function (r) { return marcados[kSel(r)]; });
     visibles.forEach(function (r) { var k = kSel(r);
-      if (todos) delete marcados[k]; else if (!marcados[k]) marcados[k] = { r: JSON.parse(JSON.stringify(r)), s: r.stake || 0.5 }; });
+      if (todos) delete marcados[k]; else if (!marcados[k]) marcados[k] = { r: Object.assign(JSON.parse(JSON.stringify(r)), { __k: k }), s: r.stake || 0.5 }; });
     $("bTodos").textContent = todos ? "☑️ Marcar todos" : "✖️ Desmarcar todos";
     contarSel(); pintarTop();
   });
