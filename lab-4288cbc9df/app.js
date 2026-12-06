@@ -462,7 +462,7 @@
   if ($("bSubir")) $("bSubir").addEventListener("click", function () {
     if (!LOCAL) return fueraPC("subir");
     var lista = Object.keys(marcados).map(function (k) { var m = marcados[k], r = m.r;
-      return { f: fechaPicks(), partido: r.partido, p: r.jugador, pid: r.id, t: r.equipo, m: r.mercado, l: r.linea, lado: r.lado, c: r.cuota, casa: r.casa, s: m.s, n: r.nota, av: codAv(r.avisos) }; });
+      return { f: fechaPicks(), partido: r.partido, p: r.jugador, pid: r.id, t: r.equipo, m: r.mercado, l: r.linea, lado: r.lado, c: r.cuota, casa: r.lado === "under" ? "Winamax" : r.casa, s: m.s, n: r.nota, av: codAv(r.avisos) }; });
     if (!lista.length) { estado("⚠️ Marca primero los picks con la casilla ✔ de la izquierda."); return; }
     if (!confirm("¿Subir " + lista.length + " picks a la web (" + fechaPicks() + ")?")) return;
     estado("⏳ Guardando picks…");
