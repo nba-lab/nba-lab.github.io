@@ -392,6 +392,15 @@
   function kSel(r) { if (r.__k) return r.__k; return r.id + "|" + r.mercado + "|" + r.lado + "|" + r.linea + "|" + r.casa; }
   function conCambios(r) { var m = marcados && marcados[kSel(r)]; return m ? m.r : r; }
   function stakeDe(r) { var m = marcados && marcados[kSel(r)]; return m ? m.s : r.stake; }
+  // Casa al subir: unders y overs de líneas que Bet365 no ofrece como escalón exacto (5+, 10+…) → Winamax
+  var ESCALONES = { pts: [5], pa: [5], pr: [5], pra: [5], ra: [5], ast: [3, 5, 7, 10, 13, 15], reb: [3, 5, 7, 10, 13, 15] };
+  function casaSubida(r) {
+    if (r.lado === "under") return "Winamax";
+    var esc = ESCALONES[r.mercado];
+    if (!esc) return r.casa;
+    var n = r.linea + 0.5, exacta = esc.length === 1 ? (n % esc[0] === 0) : esc.indexOf(n) >= 0;
+    return exacta ? r.casa : "Winamax";
+  }
   function contarSel() { var n = Object.keys(marcados).length; if ($("nSel")) $("nSel").textContent = n; }
 
   // ---------- Pick a mano: nota del bot para una apuesta escrita a mano ----------
@@ -515,7 +524,7 @@
   if ($("bSubir")) $("bSubir").addEventListener("click", function () {
     if (!LOCAL) return fueraPC("subir");
     var lista = Object.keys(marcados).map(function (k) { var m = marcados[k], r = m.r;
-      return { f: fechaPicks(), partido: r.partido, p: r.jugador, pid: r.id, t: r.equipo, m: r.mercado, l: r.linea, lado: r.lado, c: r.cuota, casa: r.lado === "under" ? "Winamax" : r.casa, s: m.s, n: r.nota, av: codAv(r.avisos) }; });
+      return { f: fechaPicks(), partido: r.partido, p: r.jugador, pid: r.id, t: r.equipo, m: r.mercado, l: r.linea, lado: r.lado, c: r.cuota, casa: casaSubida(r), s: m.s, n: r.nota, av: codAv(r.avisos) }; });
     if (!lista.length) { estado("⚠️ Marca primero los picks con la casilla ✔ de la izquierda."); return; }
     if (!confirm("¿Subir " + lista.length + " picks a la web (" + fechaPicks() + ")?")) return;
     estado("⏳ Guardando picks…");
