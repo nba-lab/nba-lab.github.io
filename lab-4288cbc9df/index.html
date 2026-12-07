@@ -90,6 +90,20 @@
   <p class="help">El ranking ordena por EV = probabilidad × cuota − 1. La probabilidad sale de los datos de la web: aciertos, media reciente, minutos y rival. La columna <b>Defensa rival</b> es el puesto del rival (1º = el que más permite de ese mercado a la posición del jugador, 30º = el que menos) con la diferencia frente a la media de la liga; verde = favorable para tu lado. Se mezcla un 35 % con la probabilidad sin margen de la casa. En las escaleras de Bet365 (solo "Más de X") la probabilidad de la casa se estima quitando un 7 % de margen (marcada con *).</p>
 </section>
 
+<section id="secManual">
+  <h2>➕ Pick a mano <small>— pon la apuesta y la cuota y te da la nota del bot</small></h2>
+  <div class="row">
+    <label>Jugador<input id="mJug" list="listaJug" placeholder="Ej. Max Strus" style="width:200px" autocomplete="off"></label>
+    <label>Mercado<select id="mMer"></select></label>
+    <label>Línea<input id="mLin" type="number" step="0.5" style="width:75px" placeholder="3.5"></label>
+    <label>Lado<select id="mLado"><option value="over">Más de</option><option value="under">Menos de</option></select></label>
+    <label>Cuota<input id="mCuo" type="number" step="0.01" style="width:75px" placeholder="1.60"></label>
+    <label>Casa<select id="mCasa"><option>Winamax</option><option>Bet365</option><option>Betfair</option><option>Otra</option></select></label>
+    <button id="bMan">Ver nota</button>
+  </div>
+  <div class="err" id="errMan"></div>
+  <div id="mRes"></div>
+</section>
 <section id="secRes">
   <h2>📊 Mis resultados <small>— picks de la web ya corregidos</small> <select id="resPer"><option value="bot" selected>Desde el bot nuevo (24/11)</option><option value="">Todo</option><option value="mes">Este mes</option><option value="30">Últimos 30 días</option></select></h2>
   <div id="resCaja"></div>

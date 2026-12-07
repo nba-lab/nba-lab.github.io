@@ -91,7 +91,7 @@
       }
       var r = V.analizar(pj, {
         mercado: mer, linea: e.linea, lado: e.lado, cuota: e.cuota, casa: e.casa,
-        rival: rival, local: local, pMercado: pM, temporada: IDX.season
+        rival: rival, local: local, pMercado: pM, pesoMercado: e.pesoMercado, temporada: IDX.season
       });
       r.id = jp.id; r.fechaPartido = px.fecha || ""; r.creado = new Date().toISOString().slice(0, 16);
       return ponDefensa(r, jp);
@@ -393,6 +393,59 @@
   function conCambios(r) { var m = marcados && marcados[kSel(r)]; return m ? m.r : r; }
   function stakeDe(r) { var m = marcados && marcados[kSel(r)]; return m ? m.s : r.stake; }
   function contarSel() { var n = Object.keys(marcados).length; if ($("nSel")) $("nSel").textContent = n; }
+
+  // ---------- Pick a mano: nota del bot para una apuesta escrita a mano ----------
+  (function () {
+    if (!$("bMan")) return;
+    Object.keys(V.MERCADOS).forEach(function (m) { var o = document.createElement("option"); o.value = m; o.textContent = V.MERCADOS[m].n; $("mMer").appendChild(o); });
+    var ultimo = null;
+    function stakePorNota(n) { return n >= 75 ? 1 : n >= 65 ? 0.75 : 0.5; }
+    function pintarMan() {
+      var r = ultimo; if (!r) return;
+      var k = kSel(r), mk = marcados[k];
+      var col = r.nota >= 75 ? "v-VALOR" : r.nota >= 65 ? "v-VALORq" : "v-Justo";
+      $("mRes").innerHTML = "<div style='margin-top:10px;line-height:1.7'>" +
+        "<span class='pill " + col + "' style='font-size:20px;padding:4px 12px'>Nota " + r.nota + "</span> " +
+        (r.nota < 50 ? "<span class='muted'>(por debajo de 50: no entra)</span>" : r.nota < 60 ? "<span class='muted'>(50–59: opcional a 0.5u)</span>" : "") +
+        "<br><b>" + r.jugador + "</b> " + (r.partido ? "· " + r.partido : "") + " · " + (r.lado === "over" ? "Más de " : "Menos de ") + r.linea + " " + r.mercadoN.toLowerCase() + " @" + r.cuota.toFixed(2) + " (" + r.casa + ")" +
+        "<br>L5 " + hr(r.L5) + " · L10 " + hr(r.L10) + " · L20 " + hr(r.L20) + " · media L10 " + (r.media10 != null ? r.media10.toFixed(1) : "—") +
+        " · prob. " + pct(r.pFinal) + " · cuota justa " + r.cuotaJusta.toFixed(2) + " · EV " + (r.ev != null ? (r.ev >= 0 ? "+" : "") + (r.ev * 100).toFixed(1) + "%" : "—") +
+        "<br>Defensa rival: " + dvpCelda(r) + ((r.avisos || []).length ? "<br><span class='av'>⚠️ " + r.avisos.join(" · ") + "</span>" : "") +
+        "<br><label style='display:inline-flex;gap:6px;align-items:center;margin-top:6px'><input type='checkbox' id='mTick'" + (mk ? " checked" : "") + "> ✔ Marcar para subir a la web</label>" +
+        " &nbsp; Stake <select id='mStk'>" + [0.5, 0.75, 1].map(function (s) { return "<option" + ((mk ? mk.s : stakePorNota(r.nota)) === s ? " selected" : "") + ">" + s + "</option>"; }).join("") + "</select>u</div>";
+    }
+    $("bMan").addEventListener("click", function () {
+      $("errMan").textContent = "";
+      var e = { jugador: $("mJug").value, mercado: $("mMer").value, linea: parseFloat($("mLin").value), lado: $("mLado").value,
+        cuota: parseFloat(String($("mCuo").value).replace(",", ".")), casa: $("mCasa").value, pesoMercado: PESO_MERCADO };
+      if (!e.jugador || isNaN(e.linea) || !(e.cuota > 1)) { $("errMan").textContent = "Pon jugador, línea y cuota."; return; }
+      var jp = buscarJugador(e.jugador);
+      if (!jp) { $("errMan").textContent = "No encuentro al jugador «" + e.jugador + "»"; return; }
+      var pa = CAS && CAS.partidos ? CAS.partidos.filter(function (p) { return p.a === jp.t || p.h === jp.t; })[0] : null;
+      if (pa) { e.rival = pa.h === jp.t ? pa.a : pa.h; e.local = pa.h === jp.t ? 1 : 0; }
+      // probabilidad del mercado: con las dos cuotas de la misma línea si las tenemos descargadas
+      var L = CAS && CAS.lineas ? CAS.lineas.filter(function (x) { return x[3] === e.mercado && x[4] === e.linea && x[6] && x[7] && buscarJugador(x[2]) && buscarJugador(x[2]).id === jp.id; })[0] : null;
+      if (L) { var po = V.sinMargen(L[6], L[7]); e.pMercado = e.lado === "over" ? po : 1 - po; }
+      else e.pMercado = Math.min(0.97, 1 / (e.cuota * MARGEN_ESC));
+      analizarPick(e).then(function (r) {
+        if (r.error) throw new Error(r.error);
+        r.casa = e.casa; r.cuota = e.cuota;
+        if (pa) { r.partido = pa.a + " @ " + pa.h; r.inicio = pa.inicio || ""; r.fechaPartido = pa.inicio ? pa.inicio.slice(0, 10) : ""; }
+        r.nota = notaEq(r); r.stake = stakePorNota(r.nota);
+        ultimo = r; pintarMan();
+      }).catch(function (er) { $("errMan").textContent = er.message; });
+    });
+    $("mRes").addEventListener("change", function (ev) {
+      if (!ultimo) return;
+      var k = kSel(ultimo), s = +$("mStk").value;
+      if (ev.target.id === "mTick") {
+        if (ev.target.checked) marcados[k] = { r: Object.assign(JSON.parse(JSON.stringify(ultimo)), { __k: k, stake: s }), s: s };
+        else delete marcados[k];
+        contarSel();
+      }
+      if (ev.target.id === "mStk" && marcados[k]) { marcados[k].s = s; marcados[k].r.stake = s; }
+    });
+  })();
   $("tTop").addEventListener("change", function (ev) {
     var t = ev.target;
     if (t.dataset.tsel != null) {
