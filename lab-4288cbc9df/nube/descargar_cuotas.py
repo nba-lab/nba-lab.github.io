@@ -46,7 +46,7 @@ WEB_SALIDA = os.path.join(WEB, "data", "cuotas.js")
 TURNOS = [("13:00", ["bet365.es"]), ("16:00", None), ("21:00", None)]
 BASE = "https://api.oddspapi.io/v4"
 NBA_TORNEOS = "132,40401"  # NBA + NBA Cup
-NOMBRE_CASA = {"bet365.es": "Bet365", "winamax.es": "Winamax", "betfair.es": "Betfair", "betfair-ex": "Betfair Exchange"}
+NOMBRE_CASA = {"paf.es": "PAF", "bet365.es": "Bet365", "winamax.es": "Winamax", "betfair.es": "Betfair", "betfair-ex": "Betfair Exchange"}
 
 TIPOS = {  # marketType de OddsPapi -> mercado de la web
     "points": "pts", "rebounds": "reb", "assists": "ast", "3pointers": "fg3m", "3pointer": "fg3m",
@@ -72,7 +72,7 @@ def log(msg):
 
 def leer_config():
     if NUBE:
-        return {"key": os.environ["ODDSPAPI_KEY"].strip(), "casas": ["bet365.es", "winamax.es"],
+        return {"key": os.environ["ODDSPAPI_KEY"].strip(), "casas": ["bet365.es", "winamax.es", "paf.es"],
                 "horas": 30, "reserva": 10, "web": True}
     if not os.path.exists(CONFIG):
         log("No existe config_valor.ini (copia config_valor.ejemplo.ini y pon tu API key).")
@@ -86,7 +86,7 @@ def leer_config():
         sys.exit(1)
     return {
         "key": key,
-        "casas": [c.strip() for c in s.get("casas", "bet365.es,winamax.es").split(",") if c.strip()],
+        "casas": [c.strip() for c in s.get("casas", "bet365.es,winamax.es,paf.es").split(",") if c.strip()],
         "horas": s.getint("horas", 30),
         "reserva": s.getint("peticiones_reserva", 10),
         "web": cp.get("web", "publicar", fallback="si").strip().lower() not in ("no", "0", "false"),

@@ -395,6 +395,7 @@
   // Casa al subir: unders y overs de líneas que Bet365 no ofrece como escalón exacto (5+, 10+…) → Winamax
   var ESCALONES = { pts: [5], pa: [5], pr: [5], pra: [5], ra: [5], ast: [3, 5, 7, 10, 13, 15], reb: [3, 5, 7, 10, 13, 15] };
   function casaSubida(r) {
+    if (r.casa === "PAF") return r.casa;
     if (r.lado === "under") return "Winamax";
     var esc = ESCALONES[r.mercado];
     if (!esc) return r.casa;
